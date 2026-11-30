@@ -490,6 +490,7 @@ final class AppModel: ObservableObject {
         showMap = true
         selection = .live
         captureState = .capturing(since: Date())
+        if path == "made-up" { return demoMadeUpTraffic() }
         let session = CaptureSession(id: UUID(), startedAt: Date(), source: "demo", watchVersion: "demo")
         let pipeline = CapturePipeline(store: nil, session: session, retainFlows: true)
         self.pipeline = pipeline
@@ -498,6 +499,54 @@ final class AppModel: ObservableObject {
         Task {
             await pipeline.startFlushTimer()
             _ = try? await pipeline.run(PacedPacketSource(file: FilePacketSource(url: URL(fileURLWithPath: path))))
+        }
+    }
+
+    /// `TATTLE_DEMO_LIVE=made-up`: made-up phone activity for the demo video: three made-up apps open connections to real
+    /// public companies' well-known domains, North America first, then Europe and Asia, through the real map code and
+    /// Live tables. no phone, no capture file, nothing saved (the recorded test captures were too quiet to film)
+    private func demoMadeUpTraffic() {
+        // when each company is first contacted (seconds), which made-up app, which domain, and how often it repeats
+        let plan: [(at: Double, app: String, host: String, repeats: Int)] = [
+            (1, "Pinwheel", "www.google.com", 30), (2, "Pinwheel", "graph.facebook.com", 18), (3.5, "Quillnote", "s3.amazonaws.com", 14),
+            (5, "Bobbin", "www.apple.com", 12), (6, "Pinwheel", "applovin.com", 10), (7.5, "Quillnote", "cloudflare.com", 8),
+            (9, "Bobbin", "snapchat.com", 6), (10.5, "Pinwheel", "doubleclick.net", 20), (13, "Quillnote", "criteo.com", 6),
+            (15, "Pinwheel", "adform.net", 4), (17, "Bobbin", "spotify.com", 5), (19, "Quillnote", "tiktokv.com", 8),
+            (21, "Pinwheel", "qq.com", 3), (23, "Bobbin", "yandex.ru", 3), (25, "Quillnote", "atlassian.com", 2),
+            (27, "Bobbin", "microsoft.com", 6),
+        ]
+        var schedule: [(at: Double, app: String, host: String)] = []
+        for item in plan {
+            for i in 0..<item.repeats { schedule.append((item.at + Double(i) * 0.9, item.app, item.host)) }
+        }
+        schedule.sort { $0.at < $1.at }
+        let began = Date()
+        Task { [weak self] in
+            var flows: [Flow] = [], next = 0, port: UInt16 = 40000
+            while !Task.isCancelled, let self {
+                try? await Task.sleep(nanoseconds: 500_000_000)
+                let t = Date().timeIntervalSince(began)
+                var fresh: [Flow] = []
+                while next < schedule.count, schedule[next].at <= t {
+                    port &+= 1
+                    let key = FlowKey(transport: .tcp, localAddress: .v4(0x0A00_0002), localPort: port,
+                                      remoteAddress: .v4(0xC633_6400 &+ UInt32(next)), remotePort: 443)
+                    var flow = Flow(key: key, interface: "en0", at: Date())
+                    flow.serverName = schedule[next].host
+                    flow.tally[ProcessPair(schedule[next].app, 100, nil, nil)] = 12
+                    flow.packetsIn = 20; flow.packetsOut = 12; flow.ipBytesIn = 24_000; flow.ipBytesOut = 4_000
+                    fresh.append(flow)
+                    next += 1
+                }
+                guard !fresh.isEmpty else { continue }
+                flows += fresh
+                self.liveFlows = flows
+                self.liveStats.packets = flows.count * 32
+                self.liveStats.flowsOpened = flows.count
+                self.liveStats.interfaces = ["en0": flows.count * 32]
+                self.updateDerived()
+                self.mapFeed.ingest(flows: fresh, dns: [], now: Date(), spread: 0.5)
+            }
         }
     }
 
