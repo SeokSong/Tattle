@@ -32,6 +32,12 @@ The Summary screen (Milestone 3) turns this into a short report per app: which c
 
 *Screenshots of the app in demo mode: every app and company in them is made up. More in [md/SUMMARY.md](md/SUMMARY.md).*
 
+### Demo video (78 s)
+
+[![The live company map during a capture](img/demo-poster.png)](img/demo.mp4)
+
+*Click to play. The Summary with its map, one app opened, the Map screen, then the live map: each connection a spark to the company's head office, the globe following them to Europe and Asia, and the connection tables. Recorded in demo mode: the apps are made up, the companies are real public companies, and the start point is the labelled default location.*
+
 ## How it works
 
 ![Pipeline](img/pipeline.png)
