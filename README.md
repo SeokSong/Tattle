@@ -32,6 +32,12 @@ The Summary screen (Milestone 3) turns this into a short report per app: which c
 
 *Screenshots of the app in demo mode: every app and company in them is made up. More in [md/SUMMARY.md](md/SUMMARY.md).*
 
+### Demo video (78 s)
+
+[![The live company map during a capture](img/demo-poster.png)](img/demo.mp4)
+
+*Click to play. The Summary with its map, one app opened, the Map screen, then the live map: each connection a spark to the company's head office, the globe following them to Europe and Asia, and the connection tables. Recorded in demo mode: the apps are made up, the companies are real public companies, and the start point is the labelled default location.*
+
 ## How it works
 
 ![Pipeline](img/pipeline.png)
@@ -89,6 +95,7 @@ These are deliberate limits, or limits of the platform. They are not bugs.
 | Raw-packet diagnostic files (opt-in) | App: `diagnostics` folder next to the database. Command line: the file you name with `--diagnostic` | App: 24 hours. Command line: user-managed | App files yes; command-line files no |
 | Retention setting (a number of days) | The app's preferences (UserDefaults) | Until changed | No |
 | Map switch (on or off) | The app's preferences (UserDefaults) | Until changed | No |
+| Your location for the map, rounded to about 10 km | Memory only; never saved or sent | Until you quit | Not stored |
 | Short-lived temporary files: device list from `devicectl` (holds the device name and id), output of `rvictl` and `ifconfig` | The per-user temporary folder (0700; the tool-output file is also 0600) | Deleted when the command finishes; a crash can leave one until the system clears the temporary folder | No |
 | Band files (`report --write-bands`): counts and ratios per test capture, numbers only | The file you name | User-managed | No |
 | Capture script log and run folder | The root script's run folder | Removed by `stop()`; a directory a crashed app left is stopped and removed at the next launch. The script log moves to `logs/` (newest 10 kept) | No; no packets or hostnames in it |

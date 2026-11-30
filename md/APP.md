@@ -136,6 +136,7 @@ Target `TattleApp` (SwiftUI, SwiftPM executable, no app bundle yet; run with `sw
 - `TATTLE_START_SCREEN=<summary|connect|live|sessions|import|settings>` opens the app on that screen, for screenshots without clicking
 - `TATTLE_DEMO_MAP=1` turns the map on for that run only (never saved) and gives the Summary and Map screen made-up apps contacting real public companies, for screenshots: `TATTLE_DEMO_MAP=1 scripts/demo-screenshot.sh ~/Desktop/map.png 8 map`
 - `TATTLE_DEMO_LIVE=<capture.pcapng>` plays a capture file through the real pipeline at its recorded pace, with the 2-second flush and Live refresh of a phone capture, map on; no phone, nothing saved. For checking the live map: `TATTLE_DEMO_LIVE=$HOME/dev/tattle-fixtures/captures/s2-two-apps.pcapng scripts/demo-screenshot.sh ~/Desktop/live.png 60 live`
+- `TATTLE_DEMO_LIVE=made-up` plays about 30 s of made-up phone activity (three made-up apps contacting real public companies' well-known domains, North America first, then Europe and Asia) through the real map code and Live tables; for the demo video. Do not press Stop in it: there is nothing to save
 - `TATTLE_DEMO_OPEN=<row title>` opens that Summary row at launch, in demo mode only (`TATTLE_DEMO_SUMMARY=1`); used for the README screenshots: `TATTLE_DEMO_OPEN=Quillnote scripts/demo-screenshot.sh img/m3-summary-app.png 6`
 - The stored imports are listed on this screen and in Settings; each has a Delete button with a confirmation, which calls `deleteImport` and refreshes the list. Delete all and the retention setting also refresh it
 
@@ -172,3 +173,11 @@ Target `TattleApp` (SwiftUI, SwiftPM executable, no app bundle yet; run with `sw
 - The Live map takes the same input (owner, 2026-11-25); after the last input it stays where the user put it for 10 s, then follows connections again. With no new connections it holds still
 - Behind the (i) on every map (owner, 2026-11-25: the text under the map took too much room): "Lines go to company head offices, not to the servers the data went to.", the default-location note when it is used, how many connections or companies are not drawn, and on Live how to turn and zoom. The "Default location" label stays on the map itself
 - Start point: the default (Colorado Springs city centre), labelled on the map and under it, until Part 5 adds the user's location
+
+## Your location for the map (Milestone 4, Part 5)
+
+- macOS gives location only to an app package: `scripts/build-app.sh` builds `~/dev/tattle-bin/Tattle.app` (Info.plist with the reason, ad-hoc signed); start it with `open ~/dev/tattle-bin/Tattle.app`. A bare `TattleApp` binary never gets the prompt and uses the default start, and Settings says so
+- Asked once per launch, only while the map is on: when it is turned on, or at launch if it was left on. Demo runs never ask
+- One reading, city accuracy, rounded to 0.1 degree (about 10 km) as it arrives, kept in memory only (`MapLocation`)
+- Refused, Location Services off, or no fix: the default start (Colorado Springs), labelled; Settings says why and offers the Location Services settings. Never an error
+- Tattle.app keeps its own preferences (bundle id `dev.tattle.mac`): its retention, data-amounts and map switches start fresh, apart from the bare binary's
