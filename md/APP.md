@@ -172,3 +172,11 @@ Target `TattleApp` (SwiftUI, SwiftPM executable, no app bundle yet; run with `sw
 - The Live map takes the same input (owner, 2026-11-25); after the last input it stays where the user put it for 10 s, then follows connections again. With no new connections it holds still
 - Behind the (i) on every map (owner, 2026-11-25: the text under the map took too much room): "Lines go to company head offices, not to the servers the data went to.", the default-location note when it is used, how many connections or companies are not drawn, and on Live how to turn and zoom. The "Default location" label stays on the map itself
 - Start point: the default (Colorado Springs city centre), labelled on the map and under it, until Part 5 adds the user's location
+
+## Your location for the map (Milestone 4, Part 5)
+
+- macOS gives location only to an app package: `scripts/build-app.sh` builds `~/dev/tattle-bin/Tattle.app` (Info.plist with the reason, ad-hoc signed); start it with `open ~/dev/tattle-bin/Tattle.app`. A bare `TattleApp` binary never gets the prompt and uses the default start, and Settings says so
+- Asked once per launch, only while the map is on: when it is turned on, or at launch if it was left on. Demo runs never ask
+- One reading, city accuracy, rounded to 0.1 degree (about 10 km) as it arrives, kept in memory only (`MapLocation`)
+- Refused, Location Services off, or no fix: the default start (Colorado Springs), labelled; Settings says why and offers the Location Services settings. Never an error
+- Tattle.app keeps its own preferences (bundle id `dev.tattle.mac`): its retention, data-amounts and map switches start fresh, apart from the bare binary's

@@ -1,4 +1,5 @@
 import Companies
+import CoreLocation
 import Flows
 import PacketDecoder
 import Foundation
@@ -88,4 +89,20 @@ private func app(_ id: String, _ parents: [String], children: [SummaryRow] = [])
     feed.ingest(flows: [lookup], dns: [], now: now)
     feed.ingest(flows: [lookup], dns: [], now: now.addingTimeInterval(20))
     #expect(feed.live.lines.isEmpty && feed.live.notDrawn == 0)
+}
+
+// Part 5: the user's position is rounded to about 10 km as soon as it arrives (owner, 2026-11-25). made-up coordinates
+@Test func locationIsRoundedToAboutTenKilometres() {
+    let p = MapLocation.rounded(CLLocationCoordinate2D(latitude: 38.83392, longitude: -104.82147))
+    #expect(p.latitude == 38.8 && p.longitude == -104.8)
+    // never more than about 7 km from the real place: half a tenth of a degree each way
+    let real = GeoPoint(latitude: 38.83392, longitude: -104.82147)
+    #expect(Geo.distanceKm(real, p) < 7.5)
+}
+
+@Test func everyWayWithoutALocationSaysTheDefaultIsUsed() {
+    for state in [MapLocationState.refused, .unavailable, .notAnApp] {
+        #expect(state.settingsText.contains("default location (Colorado Springs)"), "\(state)")
+    }
+    #expect(MapLocationState.on.settingsText.contains("about 10 km"))
 }

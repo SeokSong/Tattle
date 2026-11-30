@@ -149,9 +149,18 @@ final class AppModel: ObservableObject {
     static let showMapKey = "showMap"
     @Published var showMap: Bool = UserDefaults.standard.bool(forKey: AppModel.showMapKey) {
         didSet {
-            UserDefaults.standard.set(showMap, forKey: Self.showMapKey)
             if !showMap && selection == .map { selection = .live }
+            // a demo run (screenshots) never saves the switch or asks for location
+            guard !Self.isDemoRun else { return }
+            UserDefaults.standard.set(showMap, forKey: Self.showMapKey)
+            // turning the map on is when location is asked for, once per launch (owner, 2026-11-25)
+            if showMap { mapLocation.request() }
         }
+    }
+    /// started for screenshots or the live demo: made-up or recorded data, the default start, nothing saved
+    static var isDemoRun: Bool {
+        let env = ProcessInfo.processInfo.environment
+        return env["TATTLE_DEMO_MAP"] == "1" || env["TATTLE_DEMO_LIVE"] != nil || env["TATTLE_DEMO_SUMMARY"] == "1"
     }
     /// the sidebar: the Map screen only while the map is on
     var sidebarItems: [SidebarItem] { SidebarItem.allCases.filter { $0 != .map || showMap } }
@@ -159,6 +168,9 @@ final class AppModel: ObservableObject {
     let mapFeed = MapFeed()
     /// where map lines start; the user's own place arrives in Part 5
     @Published var mapStart = MapStart.fallback
+    /// how the start point was found, for Settings
+    @Published var mapLocationState = MapLocationState.notAsked
+    let mapLocation = MapLocation()
     /// the Summary's map lines (demo screenshots: made-up apps contacting real companies)
     var summaryMap: (lines: MapLines, notDrawn: Int) {
         ProcessInfo.processInfo.environment["TATTLE_DEMO_MAP"] == "1" ? MapFeed.demoLines() : MapFeed.summaryLines(summaryScreen)
@@ -209,6 +221,12 @@ final class AppModel: ObservableObject {
         if ProcessInfo.processInfo.environment["TATTLE_DEMO_SUMMARY"] == "1" { selection = .summary }
         // demo screenshots of the map: on for this run only, never written to the saved setting (no didSet in init)
         if ProcessInfo.processInfo.environment["TATTLE_DEMO_MAP"] == "1" { showMap = true }
+        mapLocation.onChange = { [weak self] start, state in
+            self?.mapStart = start
+            self?.mapLocationState = state
+        }
+        // the map was left on last time: ask now. demo runs keep the default start, so screenshots never show a place
+        if showMap && !Self.isDemoRun { mapLocation.request() }
         // demo of the live map: replays a capture file through the Live screen at its real pace (no phone, nothing saved)
         if let path = ProcessInfo.processInfo.environment["TATTLE_DEMO_LIVE"] { demoLive(path: path) }
         // TATTLE_START_SCREEN opens a screen by name (for screenshots without clicking): summary, connect, live,

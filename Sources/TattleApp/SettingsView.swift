@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 
 struct SettingsView: View {
@@ -41,6 +42,14 @@ struct SettingsView: View {
                 Toggle("Show map of company head offices", isOn: $model.showMap)
                 Text("Draws a line from your location to the head office of each company your phone contacts, on Live, on the Summary and on its own Map screen. Head offices are where companies are based, not where their servers are.")
                     .font(.caption).foregroundStyle(.secondary)
+                if model.showMap {
+                    Text(model.mapLocationState.settingsText).font(.caption)
+                    if model.mapLocationState == .refused {
+                        Button("Open Location Services settings") {
+                            NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_LocationServices")!)
+                        }
+                    }
+                }
             }
             Section("About") {
                 Button("Data sources and licences...") { showAbout = true }
