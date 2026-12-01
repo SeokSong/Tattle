@@ -74,7 +74,10 @@ struct DetailedMapView: NSViewRepresentable {
             }
             if let office = c.offices[line.id] {
                 office.update(line: line, unit: unit)
-                if let view = map.view(for: office) { view.image = c.officeImage(level: line.level) }
+                if let view = map.view(for: office) {
+                    view.image = c.officeImage(level: line.level)
+                    view.toolTip = office.tooltip
+                }
             } else {
                 let office = OfficeAnnotation(line: line, unit: unit)
                 map.addAnnotation(office)
@@ -105,6 +108,13 @@ struct DetailedMapView: NSViewRepresentable {
             map.setVisibleMapRect(everything, edgePadding: padding, animated: true)
         }
 
+        // demo screenshots only: open the named company's popover, to check it draws without clicking
+        if AppModel.isDemoRun, let name = ProcessInfo.processInfo.environment["TATTLE_DEMO_SELECT"], !c.demoSelected,
+           let office = c.offices.values.first(where: { $0.line.companies.contains(name) }) {
+            c.demoSelected = true
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3) { map.selectAnnotation(office, animated: false) }
+        }
+
         // a pulse on the head office for every connection seen since the last update
         for event in events where event.time > c.lastPulse && event.time <= Date().addingTimeInterval(0.6) {
             if let office = c.offices[event.id], let view = map.view(for: office) { c.pulse(view) }
@@ -124,6 +134,9 @@ struct DetailedMapView: NSViewRepresentable {
             super.init()
             update(line: line, unit: unit)
         }
+
+        /// what pointing at the dot shows: the companies, then the city and the count
+        var tooltip: String { [title, subtitle].compactMap { $0 }.joined(separator: "\n") }
 
         func update(line: MapLine, unit: (one: String, many: String)) {
             self.line = line
@@ -149,6 +162,7 @@ struct DetailedMapView: NSViewRepresentable {
         /// when the user last moved the map; a move Tattle makes itself is not counted
         var lastUserMove = Date.distantPast
         var programmatic = false
+        var demoSelected = false
         private let orange = NSColor(red: 1.0, green: 0.62, blue: 0.20, alpha: 1)
 
         func mapView(_ mapView: MKMapView, regionDidChangeAnimated animated: Bool) {
@@ -168,14 +182,45 @@ struct DetailedMapView: NSViewRepresentable {
             if let office = annotation as? OfficeAnnotation {
                 let view = MKAnnotationView(annotation: office, reuseIdentifier: nil)
                 view.image = officeImage(level: office.line.level)
-                view.canShowCallout = true
+                // hover: a tooltip; click: a small popover with the companies (owner, 2026-11-30). MapKit's own callout did
+                // not draw on macOS, so it is off
+                view.canShowCallout = false
+                view.toolTip = office.tooltip
                 view.wantsLayer = true
                 return view
             }
             let view = MKAnnotationView(annotation: annotation, reuseIdentifier: nil)
             view.image = dot(size: 14, color: NSColor(red: 0.40, green: 0.80, blue: 1.0, alpha: 1))
             view.canShowCallout = true
+            view.toolTip = annotation.title ?? nil
+            view.canShowCallout = false
             return view
+        }
+
+        private var popover: NSPopover?
+
+        func mapView(_ mapView: MKMapView, didSelect view: MKAnnotationView) {
+            popover?.close()
+            let text: [String]
+            if let office = view.annotation as? OfficeAnnotation {
+                text = [office.title, office.subtitle].compactMap { $0 }
+            } else {
+                text = [view.annotation?.title ?? nil].compactMap { $0 }
+            }
+            guard !text.isEmpty else { return }
+            let pop = NSPopover()
+            pop.behavior = .transient
+            pop.contentViewController = NSHostingController(rootView:
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(text[0]).font(.callout.bold())
+                    ForEach(text.dropFirst(), id: \.self) { Text($0).font(.caption).foregroundStyle(.secondary) }
+                }
+                .padding(10)
+                .frame(maxWidth: 280, alignment: .leading))
+            pop.show(relativeTo: view.bounds, of: view, preferredEdge: .maxY)
+            popover = pop
+            // deselect, so a second click on the same dot opens it again
+            DispatchQueue.main.async { mapView.deselectAnnotation(view.annotation, animated: false) }
         }
 
         func officeImage(level: Double) -> NSImage { dot(size: 10 + 8 * level, color: orange) }

@@ -55,8 +55,8 @@ struct MapPanel: View {
                 .contentShape(Rectangle())
                 .gesture(takesInput ? drag(size: geo.size) : nil)
                 .gesture(takesInput ? pinch : nil)
+                // pointing at a head office names it on every map, the Summary's replay included (owner, 2026-11-30)
                 .onContinuousHover { phase in
-                    guard takesInput else { return }
                     if case .active(let p) = phase { hover = p } else { hover = nil }
                 }
                 .overlay(alignment: .bottomTrailing) {
@@ -208,7 +208,7 @@ struct MapPanel: View {
     /// on the Map screen: the city and companies of the head office under the pointer
     @ViewBuilder
     private func hoverLabel(size: CGSize, camera: GlobeCamera) -> some View {
-        if takesInput, let hover {
+        if let hover {
             let globe = Orthographic(centre: camera.centre, radius: min(size.width, size.height) * camera.zoom,
                                      originX: size.width / 2, originY: size.height / 2)
             let near = lines.lines.compactMap { line -> (MapLine, Double, CGPoint)? in
