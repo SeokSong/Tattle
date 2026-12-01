@@ -102,9 +102,10 @@ let fields = """
     OPTIONAL { ?st pq:P625 ?qcoord } OPTIONAL { ?st pq:P580 ?start } OPTIONAL { ?st pq:P582 ?end }
     OPTIONAL { ?hq wdt:P625 ?coord } OPTIONAL { ?hq wdt:P17 ?country } }
   OPTIONAL { ?item wikibase:sitelinks ?links }
+  OPTIONAL { ?item wdt:P625 ?icoord }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul". }
 """
-let select = "SELECT ?key ?item ?itemLabel ?hq ?hqLabel ?country ?countryLabel ?coord ?qcoord ?start ?end ?rank ?links WHERE {"
+let select = "SELECT ?key ?item ?itemLabel ?hq ?hqLabel ?country ?countryLabel ?coord ?qcoord ?icoord ?start ?end ?rank ?links WHERE {"
 
 /// each answer is cached under the hash of its query, so a rerun after a timeout only asks what is missing
 func query(_ sparql: String) -> Data {
@@ -182,7 +183,10 @@ func fetch() {
 
 // MARK: build
 struct Statement { let item: String; let itemLabel: String; let hq: String; let hqLabel: String; let country: String
-    let lat: Double?; let lon: Double?; let start: String?; let ended: Bool; let rank: String; let links: Int }
+    let lat: Double?; let lon: Double?; let start: String?; let ended: Bool; let rank: String; let links: Int
+    /// the head-office statement's own coordinates (a building), and the company item's own coordinates (often the head
+    /// office building too); either is more precise than the city's centre
+    let qualified: Bool; let itemLat: Double?; let itemLon: Double? }
 
 func point(_ wkt: String?) -> (Double, Double)? {
     guard let wkt, wkt.hasPrefix("Point(") else { return nil }
@@ -222,6 +226,12 @@ func write(_ lines: [String], file: String, name: String, licence: String, fetch
     print("wrote \(out.path): \(lines.count - 1) head offices")
 }
 
+/// distance along the surface, km
+func distanceKm(_ la1: Double, _ lo1: Double, _ la2: Double, _ lo2: Double) -> Double {
+    let r = Double.pi / 180
+    return 6371 * acos(min(1, sin(la1 * r) * sin(la2 * r) + cos(la1 * r) * cos(la2 * r) * cos((lo2 - lo1) * r)))
+}
+
 func build() {
     guard let data = try? Data(contentsOf: hqDir.appendingPathComponent("wikidata.json")),
           let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
@@ -237,7 +247,9 @@ func build() {
             let s = Statement(item: String(item.split(separator: "/").last ?? ""), itemLabel: r["itemLabel"]?["value"] ?? "",
                               hq: r["hq"]?["value"] ?? "", hqLabel: r["hqLabel"]?["value"] ?? "", country: r["countryLabel"]?["value"] ?? "",
                               lat: c?.0, lon: c?.1, start: r["start"]?["value"], ended: r["end"] != nil,
-                              rank: String((r["rank"]?["value"] ?? "").split(separator: "#").last ?? ""), links: Int(r["links"]?["value"] ?? "") ?? 0)
+                              rank: String((r["rank"]?["value"] ?? "").split(separator: "#").last ?? ""), links: Int(r["links"]?["value"] ?? "") ?? 0,
+                              qualified: point(r["qcoord"]?["value"]) != nil, itemLat: point(r["icoord"]?["value"])?.0,
+                              itemLon: point(r["icoord"]?["value"])?.1)
             if i < websiteBatches { byWebsite[key, default: []].append(s) } else { byPin[key, default: []].append(s) }
         }
     }
@@ -252,7 +264,7 @@ func build() {
     let header = "parent\tcity\tcountry\tlatitude\tlongitude\twikidata\tmatch"
     var curatedLines = [header], adguardLines = [header]
     var review = ["parent\tlist\treason\twikidata\tchosen head office"]
-    var counts = (curated: 0, curatedHQ: 0, adguard: 0, adguardHQ: 0)
+    var counts = (curated: 0, curatedHQ: 0, adguard: 0, adguardHQ: 0, precise: 0)
     let allPins = pins()
     let corrections = correctionsTable()
     for p in parents() {
@@ -269,8 +281,15 @@ func build() {
                 review.append("\(p.name)\t\(list)\tnot pinned: no Wikidata item found\t\t")
                 continue
             }
-            if !pin.city.isEmpty, let lat = pin.lat, let lon = pin.lon {
+            if !pin.city.isEmpty, var lat = pin.lat, var lon = pin.lon {
                 counts.curatedHQ += 1
+                // a hand place is a city; the pinned company's own coordinates refine it when they lie in that city's area
+                // a looked-up street address (note starting "address:") is already the building and is never replaced
+                if !pin.note.hasPrefix("address:"), let own = (byPin[p.name] ?? []).first(where: { $0.itemLat != nil }), let ia = own.itemLat, let io = own.itemLon,
+                   distanceKm(ia, io, lat, lon) <= 50 {
+                    (lat, lon) = (ia, io)
+                    counts.precise += 1
+                }
                 curatedLines.append([p.name, pin.city, pin.country, String(format: "%.4f", lat), String(format: "%.4f", lon),
                                      pin.item.isEmpty ? "none" : pin.item, "hand"].joined(separator: "\t"))
                 review.append("\(p.name)\t\(list)\tplace entered by hand: \(pin.note)\t\(pin.item)\t\(pin.city), \(pin.country)")
@@ -309,11 +328,18 @@ func build() {
         let (ours, theirs) = (norm(p.name), norm(hq.itemLabel))
         // an item with no English name shows as its id; that alone is not a doubt about the match
         if hq.itemLabel.range(of: "^Q[0-9]+$", options: .regularExpression) == nil, !(theirs.contains(ours) || ours.contains(theirs)) { reasons.append("Wikidata calls it \(hq.itemLabel)") }
-        guard let lat = hq.lat, let lon = hq.lon else {
+        guard var lat = hq.lat, var lon = hq.lon else {
             review.append("\(p.name)\t\(list)\thead office has no coordinates\t\(hq.item)\t\(hq.hqLabel)")
             continue
         }
         if p.curated { counts.curatedHQ += 1 } else { counts.adguardHQ += 1 }
+        // the building where known (owner, 2026-11-30: zoom into the Bay Area). the head-office statement's own coordinates
+        // first; else the company's own coordinates when they lie within 50 km of the head-office city; else the city
+        if !hq.qualified, let ia = hq.itemLat, let io = hq.itemLon {
+            let gap = distanceKm(ia, io, lat, lon)
+            if gap <= 50 { (lat, lon) = (ia, io); counts.precise += 1 }
+            else { reasons.append(String(format: "the company's own coordinates are %.0f km from %@; the city is kept", gap, hq.hqLabel)) }
+        } else if hq.qualified { counts.precise += 1 }
         // the owner's corrections for AdGuard companies (tracker/hq-corrections.tsv): drop the row, rename a place shown as a
         // building or street address, or move it (coordinates given)
         var (city, country, la, lo) = (hq.hqLabel, hq.country, lat, lon)
@@ -336,6 +362,7 @@ func build() {
           licence: "CC-BY-SA-4.0", fetched: fetched)
     print("curated parents with a head office: \(counts.curatedHQ) of \(counts.curated)")
     print("AdGuard companies with a head office: \(counts.adguardHQ) of \(counts.adguard)")
+    print("at the building rather than the city centre: \(counts.precise)")
     print("Wikidata answers fetched \(fetched)")
     print("review list: \(review.count - 1) rows in \(rev.path)")
 }

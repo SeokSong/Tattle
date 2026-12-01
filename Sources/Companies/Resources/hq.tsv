@@ -3,159 +3,159 @@ parent	city	country	latitude	longitude	wikidata	match
 Adform	Copenhagen	Denmark	55.6761	12.5689	Q4682434	pinned
 Adobe	San Jose	United States	37.3308	-121.8936	Q11463	pinned
 Adyen	Amsterdam	Netherlands	52.3667	4.8833	Q4686934	pinned
-Airbnb	San Francisco	United States	37.7750	-122.4194	Q63327	pinned
+Airbnb	San Francisco	United States	37.7719	-122.4056	Q63327	hand
 Airship	Portland	United States	45.5150	-122.6792	Q7899844	pinned
 Akamai	Cambridge	United States	42.3643	-71.0890	Q415598	pinned
 Alibaba	Binjiang District	People's Republic of China	30.1920	120.1861	Q1359568	pinned
 Alphabet	Mountain View	United States	37.4221	-122.0844	Q20800404	pinned
 Amazon	Seattle	United States	47.6227	-122.3362	Q3884	pinned
-Amplitude	San Francisco	United States	37.7749	-122.4194	none	hand
+Amplitude	San Francisco	United States	37.7850	-122.3998	none	hand
 Ant Group	Xihu District	People's Republic of China	30.2619	120.1255	Q21979415	pinned
-Anthropic	San Francisco	United States	37.7750	-122.4194	Q116758847	pinned
+Anthropic	San Francisco	United States	37.7884	-122.3965	Q116758847	hand
 AppLovin	Palo Alto	United States	37.4444	-122.1600	Q27150212	pinned
 Apple	Cupertino	United States	37.3346	-122.0090	Q312	pinned
 AppsFlyer	Herzliya	Israel	32.1556	34.8422	Q20050673	pinned
 Atlassian	Sydney	Australia	-33.8678	151.2100	Q757307	pinned
-Automattic	San Francisco	United States	37.7750	-122.4194	Q2872634	pinned
+Automattic	San Francisco	United States	37.7442	-122.4216	Q2872634	hand
 Baidu	Beijing	People's Republic of China	39.9040	116.4075	Q14772	pinned
 Bilibili	Yangpu District	People's Republic of China	31.2617	121.5217	Q3077586	pinned
-Block	San Francisco	United States	37.7750	-122.4194	Q110778747	pinned
+Block	Oakland	United States	37.8086	-122.2690	Q110778747	hand
 Booking Holdings	Norwalk	United States	41.0931	-73.4539	Q18674747	pinned
 Box	Redwood City	United States	37.4828	-122.2361	Q4951483	pinned
 Branch	Hamilton	Canada	43.2557	-79.8711	none	hand
-Braze	New York City	United States	40.7128	-74.0061	Q20880554	pinned
+Braze	New York City	United States	40.7436	-73.9852	Q20880554	hand
 Bunny.net	Ljubljana	Slovenia	46.0569	14.5058	Q110644081	hand
 ByteDance	Beijing	People's Republic of China	39.9040	116.4075	Q55606242	pinned
 Canva	Sydney	Australia	-33.8688	151.2093	Q23498528	hand
-Chartboost	San Francisco	United States	37.7750	-122.4194	Q16986843	pinned
+Chartboost	San Francisco	United States	37.7904	-122.4014	Q16986843	hand
 Cisco	San Jose	United States	37.4091	-121.9510	Q173395	pinned
-Cloudflare	San Francisco	United States	37.7750	-122.4194	Q4778915	pinned
+Cloudflare	San Francisco	United States	37.7803	-122.3906	Q4778915	hand
 Cloudinary	Santa Clara	United States	37.3500	-121.9667	Q27150151	pinned
 Comcast	Philadelphia	United States	39.9526	-75.1652	Q1113804	pinned
 Comscore	Reston	United States	38.9589	-77.3586	Q734779	pinned
-Connatix	New York City	United States	40.7128	-74.0060	none	hand
+Connatix	New York City	United States	40.7270	-73.9952	none	hand
 Crazy Egg	La Mirada	United States	33.9172	-118.0120	Q142246355	hand
 Criteo	Paris	France	48.8567	2.3522	Q2814507	pinned
 DAZN Group	Feltham	United Kingdom	51.4496	-0.4089	Q7168181	pinned
 Dailymotion	Paris	France	48.8567	2.3522	Q769222	pinned
-Datadog	New York City	United States	40.7128	-74.0061	Q16248637	pinned
+Datadog	New York City	United States	40.7559	-73.9897	Q16248637	hand
 Deezer	Paris	France	48.8566	2.3522	Q602243	hand
 DigiCert	Lehi	United States	40.3884	-111.8364	Q3027764	pinned
 Digital Turbine	Wilmington	United States	39.7483	-75.5514	Q106295041	pinned
-Discord	San Francisco	United States	37.7749	-122.4194	Q22907849	hand
+Discord	San Francisco	United States	37.7642	-122.4021	Q22907849	hand
 Disney	Burbank	United States	34.1569	-118.3251	Q7414	pinned
-DoubleVerify	New York City	United States	40.7128	-74.0060	Q139892781	hand
-Dropbox	San Francisco	United States	37.7750	-122.4194	Q15589464	pinned
+DoubleVerify	New York City	United States	40.7258	-74.0050	Q139892781	hand
+Dropbox	San Francisco	United States	37.7660	-122.3931	Q15589464	hand
 DuckDuckGo	Paoli	United States	40.0412	-75.4870	Q98446892	pinned
-Electronic Arts	Redwood City	United States	37.4852	-122.2364	Q173941	hand
+Electronic Arts	Redwood City	United States	37.5232	-122.2539	Q173941	hand
 Epic Games	Cary	United States	35.7915	-78.7811	Q739711	hand
 Equativ	Paris	France	48.8567	2.3522	Q120967874	pinned
 Experian	Dublin	Ireland	53.3419	-6.2481	Q692157	pinned
-Fastly	San Francisco	United States	37.7750	-122.4194	Q34045622	pinned
-Figma	San Francisco	United States	37.7750	-122.4194	Q96186334	pinned
-Flashtalking	New York City	United States	40.7128	-74.0060	none	hand
+Fastly	San Francisco	United States	37.7786	-122.3953	Q34045622	hand
+Figma	San Francisco	United States	37.7865	-122.4053	Q96186334	hand
+Flashtalking	New York City	United States	40.7083	-74.0108	none	hand
 Fox Corporation	New York City	United States	40.7587	-73.9824	Q60238941	pinned
 FullStory	Atlanta	United States	33.7490	-84.3880	Q140315942	hand
 GlobalSign	Brussels	Belgium	50.8503	4.3517	Q1283844	hand
 GoDaddy	Tempe	United States	33.6174	-111.9048	Q1416215	pinned
 GumGum	Santa Monica	United States	34.0195	-118.4912	Q140321261	hand
-Heap	San Francisco	United States	37.7749	-122.4194	none	hand
+Heap	San Francisco	United States	37.7908	-122.4012	none	hand
 Hotjar	St. Julian's	Malta	35.9187	14.4890	Q141629150	hand
 HubSpot	Cambridge	United States	42.3750	-71.1061	Q5926631	pinned
 ID5	London	United Kingdom	51.5074	-0.1278	none	hand
 ISRG	Redwood City	United States	37.4852	-122.2364	Q22905866	hand
 InMobi	Bengaluru	India	12.9791	77.5913	Q6008783	pinned
 Index Exchange	Toronto	Canada	43.6532	-79.3832	none	hand
-Innovid	New York City	United States	40.7128	-74.0061	Q28134086	pinned
-Integral Ad Science	New York City	United States	40.7128	-74.0061	Q19903345	pinned
-Intercom	San Francisco	United States	37.7749	-122.4194	none	hand
+Innovid	New York City	United States	40.7350	-73.9877	Q28134086	hand
+Integral Ad Science	New York City	United States	40.7573	-73.9768	Q19903345	hand
+Intercom	San Francisco	United States	37.7889	-122.4003	none	hand
 Intuit	Mountain View	United States	37.4272	-122.0964	Q1318848	pinned
 Intuition Machines	San Francisco	United States	37.7750	-122.4194	Q90832980	pinned
 Kakao	Jeju	South Korea	33.5097	126.5219	Q17684312	pinned
 Klarna	Stockholm	Sweden	59.3294	18.0686	Q1165072	pinned
 Kochava	Sandpoint	United States	48.2766	-116.5535	Q132200636	hand
 LY Corporation	Tokyo	Japan	35.6894	139.6917	Q86734122	pinned
-Liftoff	Redwood City	United States	37.4852	-122.2364	none	hand
-LiveRamp	San Francisco	United States	37.7750	-122.4194	Q125352505	pinned
+Liftoff	Redwood City	United States	37.4852	-122.2297	none	hand
+LiveRamp	San Francisco	United States	37.7908	-122.4012	Q125352505	hand
 LogRocket	Boston	United States	42.3601	-71.0589	none	hand
 Lotame	Columbia	United States	39.2037	-76.8610	none	hand
-Lyft	San Francisco	United States	37.7750	-122.4194	Q17077936	pinned
+Lyft	San Francisco	United States	37.7765	-122.3920	Q17077936	hand
 MGID	Santa Monica	United States	34.0195	-118.4912	none	hand
 Magnite	Los Angeles	United States	34.0522	-118.2437	Q4411116	pinned
 Media.net	Dubai	United Arab Emirates	25.2697	55.3094	Q24885109	pinned
 Mediavine	New York City	United States	40.7128	-74.0060	none	hand
 Meta Platforms	Menlo Park	United States	37.4850	-122.1475	Q380	pinned
 Microsoft	Redmond	United States	47.6400	-122.1281	Q2283	pinned
-Mixpanel	San Francisco	United States	37.7750	-122.4194	Q25048114	pinned
+Mixpanel	San Francisco	United States	37.7919	-122.3987	Q25048114	hand
 Mozilla	San Francisco	United States	37.7896	-122.3891	Q169925	pinned
 Naver	Seongnam	South Korea	37.4386	127.1378	Q489247	pinned
-Netflix	Los Gatos	United States	37.2358	-121.9624	Q116452644	hand
-New Relic	San Francisco	United States	37.7750	-122.4194	Q7011152	pinned
-NextRoll	San Francisco	United States	37.7749	-122.4194	Q141854465	hand
-Nielsen	New York City	United States	40.7128	-74.0061	Q540891	pinned
+Netflix	Los Gatos	United States	37.2570	-121.9640	Q116452644	hand
+New Relic	San Francisco	United States	37.7914	-122.3931	Q7011152	hand
+NextRoll	San Francisco	United States	37.7604	-122.4132	Q141854465	hand
+Nielsen	New York City	United States	40.7421	-73.9940	Q540891	hand
 Nintendo	Kyoto	Japan	34.9697	135.7561	Q8093	pinned
-Notion	San Francisco	United States	37.7749	-122.4194	Q60747998	hand
+Notion	San Francisco	United States	37.7604	-122.4132	Q60747998	hand
 OneSignal	San Mateo	United States	37.5542	-122.3131	Q140701571	pinned
 OpenAI	San Francisco	United States	37.7622	-122.4147	Q21708200	pinned
 OpenX	Pasadena	United States	34.1475	-118.1439	Q7095918	pinned
-Optimizely	San Francisco	United States	37.7750	-122.4194	Q17073302	pinned
+Optimizely	New York City	United States	40.7391	-73.9909	Q17073302	hand
 Oracle	Austin	United States	30.3000	-97.7333	Q19900	pinned
-Outbrain	New York City	United States	40.7128	-74.0061	Q17051632	pinned
-Paramount	New York City	United States	40.7128	-74.0061	Q76846862	pinned
-PayPal	San Jose	United States	37.3382	-121.8863	Q483959	hand
-Pinterest	San Francisco	United States	37.7750	-122.4194	Q96095585	pinned
-Plaid	San Francisco	United States	37.7750	-122.4194	Q30610132	pinned
-Plex	Los Gatos	United States	37.2358	-121.9624	Q7204887	hand
-PubMatic	Redwood City	United States	37.4852	-122.2364	Q28172343	hand
-Quantcast	San Francisco	United States	37.7750	-122.4194	Q4047758	pinned
+Outbrain	New York City	United States	40.7411	-73.9952	Q17051632	hand
+Paramount	New York City	United States	40.7580	-73.9866	Q76846862	hand
+PayPal	San Jose	United States	37.3770	-121.9226	Q483959	hand
+Pinterest	San Francisco	United States	37.7752	-122.3996	Q96095585	hand
+Plaid	San Francisco	United States	37.7760	-122.4061	Q30610132	hand
+Plex	Los Gatos	United States	37.2306	-121.9805	Q7204887	hand
+PubMatic	Redwood City	United States	37.4879	-122.2288	Q28172343	hand
+Quantcast	San Francisco	United States	37.7822	-122.4005	Q4047758	hand
 RTB House	Warsaw	Poland	52.2300	21.0111	Q24963107	pinned
-Reddit	San Francisco	United States	37.7750	-122.4194	Q1136	pinned
+Reddit	San Francisco	United States	37.7856	-122.3958	Q1136	hand
 Revcontent	Sarasota	United States	27.3364	-82.5307	none	hand
 Roblox	San Mateo	United States	37.5630	-122.3255	Q67186598	hand
 Roku	Los Gatos	United States	37.2361	-121.9617	Q7360089	pinned
 Salesforce	Salesforce Tower	United States	37.7899	-122.3970	Q941127	pinned
 Sectigo	Scottsdale	United States	33.4942	-111.9261	Q141253561	hand
-Sentry	San Francisco	United States	37.7750	-122.4194	Q140835305	pinned
+Sentry	San Francisco	United States	37.7912	-122.3971	Q140835305	hand
 Sharethrough	Montreal	Canada	45.5019	-73.5674	none	hand
 Shopify	Ottawa	Canada	45.4247	-75.6950	Q7501150	pinned
 Signal Foundation	Mountain View	United States	37.3928	-122.0419	Q55074807	pinned
-Singular	San Francisco	United States	37.7749	-122.4194	none	hand
+Singular	San Francisco	United States	37.7808	-122.3945	none	hand
 SiriusXM	New York City	United States	40.7594	-73.9821	Q3277465	pinned
-Smaato	San Francisco	United States	37.7750	-122.4194	Q18378670	pinned
+Smaato	San Francisco	United States	37.7882	-122.4065	Q18378670	hand
 SmartBear	Somerville	United States	42.3875	-71.1000	Q28406315	pinned
 Snap	Santa Monica	United States	34.0219	-118.4814	Q27022329	pinned
 Sony	Minato	Japan	35.6312	139.7438	Q41187	pinned
 SoundCloud	Berlin	Germany	52.5200	13.4050	Q568769	hand
 Sovrn	Boulder	United States	40.0194	-105.2928	Q22908948	pinned
 Spotify	Stockholm	Sweden	59.3293	18.0686	Q87067874	hand
-Squarespace	New York City	United States	40.7128	-74.0061	Q7582097	pinned
-Stripe	San Francisco	United States	37.7750	-122.4194	Q7624104	pinned
-Taboola	New York City	United States	40.7128	-74.0061	Q18154756	pinned
-Tapjoy	San Francisco	United States	37.7750	-122.4194	Q7684697	pinned
-Teads	New York City	United States	40.7128	-74.0060	none	hand
+Squarespace	New York City	United States	40.7290	-74.0057	Q7582097	hand
+Stripe	South San Francisco	United States	37.6619	-122.3828	Q7624104	hand
+Taboola	New York City	United States	40.7427	-73.9896	Q18154756	hand
+Tapjoy	San Francisco	United States	37.7940	-122.3996	Q7684697	hand
+Teads	New York City	United States	40.7411	-73.9952	none	hand
 Tealium	San Diego	United States	32.7150	-117.1625	Q18636415	pinned
 Telegram	Dubai Media City	United Arab Emirates	25.0928	55.1528	Q32049814	pinned
 Tencent	Shenzhen	China	22.5431	114.0579	Q860580	hand
 The Trade Desk	Ventura	United States	34.2678	-119.2542	Q60744565	pinned
 Tripadvisor	Needham	United States	42.2981	-71.2192	Q1770710	pinned
-TripleLift	New York City	United States	40.7128	-74.0061	Q141737098	pinned
-Twilio	San Francisco	United States	37.7750	-122.4194	Q7858039	pinned
+TripleLift	New York City	United States	40.7281	-73.9931	Q141737098	hand
+Twilio	San Francisco	United States	37.7925	-122.3932	Q7858039	hand
 Uber	San Francisco	United States	37.7758	-122.4180	Q780442	pinned
 VK	Moscow	Russia	55.7506	37.6175	Q1885456	pinned
 Valve	Bellevue	United States	47.6101	-122.2015	Q193559	hand
 Verisign	Reston	United States	38.9589	-77.3586	Q734338	pinned
 Vimeo	New York	United States	43.0000	-75.0000	Q156376	pinned
-Warner Bros. Discovery	New York City	United States	40.7128	-74.0061	Q107074885	pinned
+Warner Bros. Discovery	New York City	United States	40.7377	-73.9884	Q107074885	pinned
 Weibo	Beijing	China	39.9042	116.4074	Q92526	hand
 Wikimedia Foundation	San Francisco	United States	37.7892	-122.4034	Q180	pinned
 Wix	Tel Aviv	Israel	32.0800	34.7800	Q420506	pinned
 X Corp.	Bastrop	United States	30.1119	-97.3169	Q117617480	pinned
-Yahoo	New York City	United States	40.7128	-74.0060	Q29231846	hand
+Yahoo	New York City	United States	40.7306	-73.9915	Q29231846	hand
 Yandex	Moscow	Russia	55.7506	37.6175	Q5281	pinned
-Yieldmo	New York City	United States	40.7128	-74.0061	Q19882033	pinned
-Zendesk	San Francisco	United States	37.7750	-122.4194	Q15401349	pinned
-Zoom	San Jose	United States	37.3382	-121.8863	Q94979732	hand
+Yieldmo	New York City	United States	40.7413	-73.9991	Q19882033	hand
+Zendesk	San Francisco	United States	37.7823	-122.4095	Q15401349	hand
+Zoom	San Jose	United States	37.3328	-121.8949	Q94979732	hand
 eBay	San Jose	United States	37.2953	-121.9261	Q58024	pinned
 iQIYI	Beijing	People's Republic of China	39.9040	116.4075	Q15913890	pinned
-imgix	San Francisco	United States	37.7749	-122.4194	Q114603092	hand
+imgix	San Francisco	United States	37.7805	-122.4049	Q114603092	hand
 jsDelivr	Kraków	Poland	50.0647	19.9450	Q47519378	hand

@@ -111,25 +111,25 @@
     {
       "name": "Company head offices, curated parents (Wikidata)",
       "file": "hq.tsv",
-      "version": "2026-11-25",
+      "version": "2026-11-30",
       "commit": "",
       "sourceURL": "https://query.wikidata.org",
       "licence": "MIT (own selection; head offices from Wikidata, CC0-1.0)",
-      "fetched": "2026-11-25",
-      "sha256": "d64f8f8f082d7138301d7bdf393d295c81b8906049799f3f08cd73641ee1407a",
-      "sourceSHA256": "d64f8f8f082d7138301d7bdf393d295c81b8906049799f3f08cd73641ee1407a",
+      "fetched": "2026-11-30",
+      "sha256": "6715a345cf908b1023c76f4947b3c30591a40831ffb130f1f49691b37d8d5420",
+      "sourceSHA256": "6715a345cf908b1023c76f4947b3c30591a40831ffb130f1f49691b37d8d5420",
       "rules": 160
     },
     {
       "name": "Company head offices, AdGuard companies (Wikidata)",
       "file": "tracker/hq.tsv",
-      "version": "2026-11-25",
+      "version": "2026-11-30",
       "commit": "",
       "sourceURL": "https://query.wikidata.org",
       "licence": "CC-BY-SA-4.0",
-      "fetched": "2026-11-25",
-      "sha256": "f186d6d21610ba9577f23943e7001ee6de079ff7a670add27dccdd9393b0806a",
-      "sourceSHA256": "f186d6d21610ba9577f23943e7001ee6de079ff7a670add27dccdd9393b0806a",
+      "fetched": "2026-11-30",
+      "sha256": "fb6b8112e72929e92b861af3cef4fba77f79a5ff8ed86ad023647790dae40ee6",
+      "sourceSHA256": "fb6b8112e72929e92b861af3cef4fba77f79a5ff8ed86ad023647790dae40ee6",
       "rules": 331
     }
   ]

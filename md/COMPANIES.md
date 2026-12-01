@@ -277,6 +277,12 @@ For the company map: where each parent company is based. A head office, never wh
 - Rules: curated parents use only their pin. A hand place is used when Wikidata has no head office, gives only a legal registration address (Tencent: Cayman Islands; Spotify: Luxembourg), or has no item. AdGuard companies match only by website (Wikidata's official website, P856); name matching was dropped because it picked other things with the same name (Apple Records for Apple). A head office that is a whole country is ignored. Several current head offices: the preferred one, flagged when more than 50 km apart
 - Review list (owner checks): hand places, parents with no head office, several head offices or items, a recent move, or a name that differs
 
+### Building positions (PR 22, 2026-11-30)
+
+- Wikidata's coordinates for the head-office statement (a building) are used first; else the company's own coordinates when within 50 km of the head-office city; else the city's centre. Wikidata has building coordinates for only about a quarter of the pinned companies
+- For the companies stacked on the Bay Area and New York city centres (55), the street address was looked up (company site, SEC filing, news or business directories), geocoded with Apple's geocoder by `scripts/geocode-addresses.swift` (developer only; the addresses and results stay in `~/dev/tattle-fixtures/hq/`), and written into `hq-pins.tsv` with the address and its source in the note. A looked-up address is never replaced by Wikidata's coordinates
+- City corrections found on the way: Stripe (South San Francisco), Block (Oakland, its principal executive office), Optimizely (New York City)
+
 ### Measured (2026-11-25)
 
 | | With a head office |

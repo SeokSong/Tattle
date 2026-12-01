@@ -181,3 +181,10 @@ Target `TattleApp` (SwiftUI, SwiftPM executable, no app bundle yet; run with `sw
 - One reading, city accuracy, rounded to 0.1 degree (about 10 km) as it arrives, kept in memory only (`MapLocation`)
 - Refused, Location Services off, or no fix: the default start (Colorado Springs), labelled; Settings says why and offers the Location Services settings. Never an error
 - Tattle.app keeps its own preferences (bundle id `dev.tattle.mac`): its retention, data-amounts and map switches start fresh, apart from the bare binary's
+
+## Detailed map (PR 22, owner 2026-11-30)
+
+- The Map screen has a Globe / Detailed switch. Detailed is Apple Maps (`DetailedMapView`, an `MKMapView`): streets and buildings, zoom down to a block, for places like the Bay Area where many head offices are close together. Dark style, points of interest hidden, curved (geodesic) lines from the start to each head office, brighter and thicker with repeats; click a dot for its companies, city and count
+- Map tiles load from Apple, so Apple sees the areas viewed; nothing else is sent. The screen always opens on the globe, so nothing loads unless the user picks Detailed. Live and the Summary keep the offline globe. The README's "no network requests" line names this exception
+- Head offices use the building's coordinates where Wikidata has them (see COMPANIES.md)
+- Demo screenshots: `TATTLE_DEMO_DETAILED=1 TATTLE_DEMO_MAP=1 scripts/demo-screenshot.sh ~/Desktop/detailed.png 12 map`

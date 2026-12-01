@@ -17,21 +17,55 @@ struct LiveMap: View {
 /// (owner, 2026-11-25: interaction only here)
 struct MapScreen: View {
     @EnvironmentObject private var model: AppModel
+    /// Globe (offline, drawn by Tattle) or Detailed (Apple Maps: streets and buildings; tiles load from Apple). starts on
+    /// the globe each time, so nothing loads from Apple unless the user asks (owner, 2026-11-30). demo screenshots can
+    /// open on it with TATTLE_DEMO_DETAILED=1
+    @State private var detailed = AppModel.isDemoRun && ProcessInfo.processInfo.environment["TATTLE_DEMO_DETAILED"] == "1"
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(model.isCapturing ? "Map · this capture" : "Map · everything in the Summary").font(.headline).foregroundStyle(.secondary)
-            if model.isCapturing {
-                LiveMap(feed: model.mapFeed, start: model.mapStart, mode: .interactive)
-            } else {
-                let map = model.summaryMap
-                MapPanel(mode: .interactive, lines: map.lines, start: model.mapStart,
-                         notDrawnText: MapText.notDrawnApps(map.notDrawn), unit: ("app", "apps"))
+            HStack {
+                Text(model.isCapturing ? "Map · this capture" : "Map · everything in the Summary").font(.headline).foregroundStyle(.secondary)
+                Spacer()
+                Picker("", selection: $detailed) {
+                    Text("Globe").tag(false)
+                    Text("Detailed").tag(true)
+                }
+                .pickerStyle(.segmented)
+                .frame(width: 200)
             }
-            Text("Drag to turn the globe, pinch or use the buttons to zoom, point at a head office to see its companies.")
-                .font(.caption).foregroundStyle(.secondary)
+            if detailed {
+                let lines = model.isCapturing ? model.mapFeed.live.lines : model.summaryMap.lines.lines
+                DetailedLiveMap(feed: model.mapFeed, live: model.isCapturing, summaryLines: lines, start: model.mapStart)
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                Text("Detailed map from Apple Maps: its tiles load from Apple, which sees the areas you view. Nothing else is sent. Click a dot for its companies.")
+                    .font(.caption).foregroundStyle(.secondary)
+            } else {
+                if model.isCapturing {
+                    LiveMap(feed: model.mapFeed, start: model.mapStart, mode: .interactive)
+                } else {
+                    let map = model.summaryMap
+                    MapPanel(mode: .interactive, lines: map.lines, start: model.mapStart,
+                             notDrawnText: MapText.notDrawnApps(map.notDrawn), unit: ("app", "apps"))
+                }
+                Text("Drag to turn the globe, pinch or use the buttons to zoom, point at a head office to see its companies. Detailed shows streets and buildings.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
         }
         .padding(16)
         .onAppear { if !model.isCapturing { model.refreshSummary() } }
+    }
+}
+
+/// the detailed map, following the live feed while a capture runs
+struct DetailedLiveMap: View {
+    @ObservedObject var feed: MapFeed
+    let live: Bool
+    let summaryLines: [MapLine]
+    let start: MapStart
+
+    var body: some View {
+        DetailedMapView(lines: live ? feed.live.lines : summaryLines, start: start,
+                        unit: live ? ("connection", "connections") : ("app", "apps"))
     }
 }
