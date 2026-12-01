@@ -143,7 +143,7 @@ IDs are used across the design docs.
 
 ## Current status
 
-Updated 2026-11-25.
+Updated 2026-11-30.
 
 ### Milestone 1: capture and analyse on the Mac (done)
 
@@ -199,9 +199,20 @@ Decided with the owner on 2026-11-21. Built in the Mac app first; the iPhone app
 | Results table | Done | See [milestone 3 results in the README](../README.md#milestone-3-results) |
 | Exportable report (PDF or web page) | Later | Screen first |
 | History across sessions | Later | |
-| Destination map | Deferred | Location datasets have licence terms and CDN locations mislead |
+| Destination map | Done as a head-office map in Milestone 4 | Server locations stay out: location datasets have licence terms and CDN locations mislead |
 | iOS app | Later | Public APIs only (App Store priority) |
 | Signed helper (`SMAppService`) | Deferred | Needs the $99 Developer Program |
+
+### Milestone 4: company head-office map (done 2026-11-30)
+
+| Item | Status |
+|---|---|
+| Head-office data (Wikidata, offline, bundled) | Done: every curated parent, 331 of 2,454 tracker companies |
+| Offline globe with a camera that follows connections | Done |
+| Apple Maps "Detailed" view with hover and click, the default | Done; the Globe is one click away and loads nothing |
+| Map on Live, the Summary and its own screen | Done; off until turned on in Settings |
+| Your location (rounded, memory only, optional) | Done; a labelled default otherwise |
+| Results table | See [milestone 4 results in the README](../README.md#milestone-4-results) |
 
 ### Not started on purpose
 
