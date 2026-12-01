@@ -3,73 +3,73 @@ parent	wikidata	city	country	latitude	longitude	note
 Adform	Q4682434					
 Adobe	Q11463					
 Adyen	Q4686934					
-Airbnb	Q63327					
+Airbnb	Q63327	San Francisco	United States	37.77189	-122.40563	address: 888 Brannan Street, San Francisco, CA 94103 (Airbnb newsroom); geocoded by Apple 2026-11-30
 Airship	Q7899844					
 Akamai	Q415598					
 Alibaba	Q1359568					
 Alphabet	Q20800404					
 Amazon	Q3884					
-Amplitude		San Francisco	United States	37.7749	-122.4194	the analytics company is not in Wikidata
+Amplitude		San Francisco	United States	37.78505	-122.39982	address: 201 3rd Street, San Francisco, CA 94103 (10-K); geocoded by Apple 2026-11-30
 Ant Group	Q21979415					
-Anthropic	Q116758847					
+Anthropic	Q116758847	San Francisco	United States	37.78842	-122.39647	address: 500 Howard Street, San Francisco, CA 94105 (news reports (directories list 548 Market St)); geocoded by Apple 2026-11-30
 Apple	Q312					
 AppLovin	Q27150212					
 AppsFlyer	Q20050673					
 Atlassian	Q757307					
-Automattic	Q2872634					
+Automattic	Q2872634	San Francisco	United States	37.74416	-122.42156	address: 60 29th Street, San Francisco, CA 94110 (directories); geocoded by Apple 2026-11-30
 Baidu	Q14772					
 Bilibili	Q3077586					
-Block	Q110778747					
+Block	Q110778747	Oakland	United States	37.80862	-122.26899	address: 1955 Broadway, Oakland, CA 94612 (10-K (principal executive office; no formal HQ)); geocoded by Apple 2026-11-30
 Booking Holdings	Q18674747					
 Box	Q4951483					
 Branch		Hamilton	Canada	43.2557	-79.8711	owner review 2026-11-25
-Braze	Q20880554					
+Braze	Q20880554	New York City	United States	40.74360	-73.98523	address: 28 East 28th Street, New York, NY 10016 (annual report FY2026); geocoded by Apple 2026-11-30
 Bunny.net	Q110644081	Ljubljana	Slovenia	46.0569	14.5058	owner review 2026-11-25
 ByteDance	Q55606242					
 Canva	Q23498528	Sydney	Australia	-33.8688	151.2093	no head office in Wikidata
-Chartboost	Q16986843					
+Chartboost	Q16986843	San Francisco	United States	37.79043	-122.40138	address: 1 Sansome Street, San Francisco, CA 94104 (directories, conflicting); geocoded by Apple 2026-11-30
 Cisco	Q173395					
-Cloudflare	Q4778915					
+Cloudflare	Q4778915	San Francisco	United States	37.78035	-122.39060	address: 101 Townsend Street, San Francisco, CA 94107 (Cloudflare site, 10-K); geocoded by Apple 2026-11-30
 Cloudinary	Q27150151					
 Comcast	Q1113804					
 Comscore	Q734779					
-Connatix		New York City	United States	40.7128	-74.0060	owner review 2026-11-25
+Connatix		New York City	United States	40.72700	-73.99518	address: 666 Broadway, New York, NY 10012 (privacy contact listing); geocoded by Apple 2026-11-30
 Crazy Egg	Q142246355	La Mirada	United States	33.9172	-118.0120	owner review 2026-11-25
 Criteo	Q2814507					
 Dailymotion	Q769222					
-Datadog	Q16248637					
+Datadog	Q16248637	New York City	United States	40.75593	-73.98971	address: 620 8th Avenue, New York, NY 10018 (well-known address, not searched); geocoded by Apple 2026-11-30
 DAZN Group	Q7168181					
 Deezer	Q602243	Paris	France	48.8566	2.3522	no head office in Wikidata
 DigiCert	Q3027764					
 Digital Turbine	Q106295041					
-Discord	Q22907849	San Francisco	United States	37.7749	-122.4194	no head office in Wikidata
+Discord	Q22907849	San Francisco	United States	37.76422	-122.40205	address: 444 De Haro Street, San Francisco, CA 94107 (directories); geocoded by Apple 2026-11-30
 Disney	Q7414					
-DoubleVerify	Q139892781	New York City	United States	40.7128	-74.0060	no head office in Wikidata
-Dropbox	Q15589464					
+DoubleVerify	Q139892781	New York City	United States	40.72583	-74.00499	address: 233 Spring Street, New York, NY 10013 (well-known address, not searched); geocoded by Apple 2026-11-30
+Dropbox	Q15589464	San Francisco	United States	37.76602	-122.39314	address: 1800 Owens Street, San Francisco, CA 94158 (10-K); geocoded by Apple 2026-11-30
 DuckDuckGo	Q98446892					
 eBay	Q58024					
-Electronic Arts	Q173941	Redwood City	United States	37.4852	-122.2364	owner review 2026-11-25
+Electronic Arts	Q173941	Redwood City	United States	37.52319	-122.25386	address: 209 Redwood Shores Parkway, Redwood City, CA 94065 (well-known address, not searched); geocoded by Apple 2026-11-30
 Epic Games	Q739711	Cary	United States	35.7915	-78.7811	no head office in Wikidata
 Equativ	Q120967874					
 Experian	Q692157					
-Fastly	Q34045622					
-Figma	Q96186334					
-Flashtalking		New York City	United States	40.7128	-74.0060	owner review 2026-11-25
+Fastly	Q34045622	San Francisco	United States	37.77861	-122.39529	address: 475 Brannan Street, San Francisco, CA 94107 (10-K); geocoded by Apple 2026-11-30
+Figma	Q96186334	San Francisco	United States	37.78653	-122.40534	address: 760 Market Street, San Francisco, CA 94102 (SEC filings); geocoded by Apple 2026-11-30
+Flashtalking		New York City	United States	40.70831	-74.01081	address: 120 Broadway, New York, NY 10271 (directories (after the Mediaocean purchase)); geocoded by Apple 2026-11-30
 Fox Corporation	Q60238941					
 FullStory	Q140315942	Atlanta	United States	33.7490	-84.3880	no head office in Wikidata
 GlobalSign	Q1283844	Brussels	Belgium	50.8503	4.3517	owner review 2026-11-25
 GoDaddy	Q1416215					
 GumGum	Q140321261	Santa Monica	United States	34.0195	-118.4912	no head office in Wikidata
-Heap		San Francisco	United States	37.7749	-122.4194	owner review 2026-11-25
+Heap		San Francisco	United States	37.79084	-122.40116	address: 225 Bush Street, San Francisco, CA 94104 (Heap careers page); geocoded by Apple 2026-11-30
 Hotjar	Q141629150	St. Julian's	Malta	35.9187	14.4890	owner review 2026-11-25
 HubSpot	Q5926631					
 ID5		London	United Kingdom	51.5074	-0.1278	owner review 2026-11-25
-imgix	Q114603092	San Francisco	United States	37.7749	-122.4194	owner review 2026-11-25
+imgix	Q114603092	San Francisco	United States	37.78045	-122.40490	address: 423 Tehama Street, San Francisco, CA 94103 (directories, conflicting); geocoded by Apple 2026-11-30
 Index Exchange		Toronto	Canada	43.6532	-79.3832	not in Wikidata
 InMobi	Q6008783					
-Innovid	Q28134086					
-Integral Ad Science	Q19903345					
-Intercom		San Francisco	United States	37.7749	-122.4194	the messaging company is not in Wikidata
+Innovid	Q28134086	New York City	United States	40.73500	-73.98772	address: 30 Irving Place, New York, NY 10003 (Innovid site, SEC filing); geocoded by Apple 2026-11-30
+Integral Ad Science	Q19903345	New York City	United States	40.75726	-73.97683	address: 12 East 49th Street, New York, NY 10017 (10-K cover (filing index differs)); geocoded by Apple 2026-11-30
+Intercom		San Francisco	United States	37.78889	-122.40032	address: 55 2nd Street, San Francisco, CA 94105 (Intercom site); geocoded by Apple 2026-11-30
 Intuit	Q1318848					
 Intuition Machines	Q90832980					
 iQIYI	Q15913890					
@@ -78,72 +78,72 @@ jsDelivr	Q47519378	Kraków	Poland	50.0647	19.9450	owner review 2026-11-25
 Kakao	Q17684312					
 Klarna	Q1165072					
 Kochava	Q132200636	Sandpoint	United States	48.2766	-116.5535	no head office in Wikidata
-Liftoff		Redwood City	United States	37.4852	-122.2364	the mobile ad company is not in Wikidata
-LiveRamp	Q125352505					
+Liftoff		Redwood City	United States	37.48517	-122.22972	address: 900 Middlefield Road, Redwood City, CA 94063 (Liftoff investor site); geocoded by Apple 2026-11-30
+LiveRamp	Q125352505	San Francisco	United States	37.79084	-122.40116	address: 225 Bush Street, San Francisco, CA 94104 (10-K); geocoded by Apple 2026-11-30
 LogRocket		Boston	United States	42.3601	-71.0589	owner review 2026-11-25
 Lotame		Columbia	United States	39.2037	-76.8610	owner review 2026-11-25
 LY Corporation	Q86734122					
-Lyft	Q17077936					
+Lyft	Q17077936	San Francisco	United States	37.77651	-122.39200	address: 185 Berry Street, San Francisco, CA 94107 (10-K); geocoded by Apple 2026-11-30
 Magnite	Q4411116					
 Media.net	Q24885109					
 Mediavine		New York City	United States	40.7128	-74.0060	owner review 2026-11-25
 Meta Platforms	Q380					
 MGID		Santa Monica	United States	34.0195	-118.4912	owner review 2026-11-25
 Microsoft	Q2283					
-Mixpanel	Q25048114					
+Mixpanel	Q25048114	San Francisco	United States	37.79188	-122.39867	address: 1 Front Street, San Francisco, CA 94111 (directories, conflicting); geocoded by Apple 2026-11-30
 Mozilla	Q169925					
 Naver	Q489247					
-Netflix	Q116452644	Los Gatos	United States	37.2358	-121.9624	no head office in Wikidata
-New Relic	Q7011152					
-NextRoll	Q141854465	San Francisco	United States	37.7749	-122.4194	no head office in Wikidata
-Nielsen	Q540891					
+Netflix	Q116452644	Los Gatos	United States	37.25704	-121.96399	address: 121 Albright Way, Los Gatos, CA 95032 (well-known address, not searched); geocoded by Apple 2026-11-30
+New Relic	Q7011152	San Francisco	United States	37.79137	-122.39308	address: 188 Spear Street, San Francisco, CA 94105 (directories); geocoded by Apple 2026-11-30
+NextRoll	Q141854465	San Francisco	United States	37.76037	-122.41324	address: 2300 Harrison Street, San Francisco, CA 94110 (NextRoll site, CA data broker registry); geocoded by Apple 2026-11-30
+Nielsen	Q540891	New York City	United States	40.74212	-73.99399	address: 675 Avenue of the Americas, New York, NY 10010 (well-known address, not searched); geocoded by Apple 2026-11-30
 Nintendo	Q8093					
-Notion	Q60747998	San Francisco	United States	37.7749	-122.4194	owner review 2026-11-25
+Notion	Q60747998	San Francisco	United States	37.76037	-122.41324	address: 2300 Harrison Street, San Francisco, CA 94110 (directories (a 2026 move not confirmed)); geocoded by Apple 2026-11-30
 OneSignal	Q140701571					
 OpenAI	Q21708200					
 OpenX	Q7095918					
-Optimizely	Q17073302					
+Optimizely	Q17073302	New York City	United States	40.73907	-73.99090	address: 119 5th Avenue, New York, NY 10003 (Optimizely site (HQ moved to New York)); geocoded by Apple 2026-11-30
 Oracle	Q19900					
-Outbrain	Q17051632					
-Paramount	Q76846862					
-PayPal	Q483959	San Jose	United States	37.3382	-121.8863	no head office in Wikidata
-Pinterest	Q96095585					
-Plaid	Q30610132					
-Plex	Q7204887	Los Gatos	United States	37.2358	-121.9624	owner review 2026-11-25
-PubMatic	Q28172343	Redwood City	United States	37.4852	-122.2364	owner review 2026-11-25
-Quantcast	Q4047758					
-Reddit	Q1136					
+Outbrain	Q17051632	New York City	United States	40.74108	-73.99520	address: 111 West 19th Street, New York, NY 10011 (well-known address, not searched (now part of Teads)); geocoded by Apple 2026-11-30
+Paramount	Q76846862	New York City	United States	40.75801	-73.98660	address: 1515 Broadway, New York, NY 10036 (well-known address, not searched); geocoded by Apple 2026-11-30
+PayPal	Q483959	San Jose	United States	37.37698	-121.92259	address: 2211 North First Street, San Jose, CA 95131 (well-known address, not searched); geocoded by Apple 2026-11-30
+Pinterest	Q96095585	San Francisco	United States	37.77523	-122.39963	address: 651 Brannan Street, San Francisco, CA 94107 (10-K); geocoded by Apple 2026-11-30
+Plaid	Q30610132	San Francisco	United States	37.77604	-122.40608	address: 1098 Harrison Street, San Francisco, CA 94103 (directories, conflicting); geocoded by Apple 2026-11-30
+Plex	Q7204887	Los Gatos	United States	37.23065	-121.98053	address: 449 North Santa Cruz Avenue, Los Gatos, CA 95030 (directories); geocoded by Apple 2026-11-30
+PubMatic	Q28172343	Redwood City	United States	37.48788	-122.22875	address: 601 Marshall Street, Redwood City, CA 94063 (SEC filing index); geocoded by Apple 2026-11-30
+Quantcast	Q4047758	San Francisco	United States	37.78215	-122.40053	address: 795 Folsom Street, San Francisco, CA 94107 (directories); geocoded by Apple 2026-11-30
+Reddit	Q1136	San Francisco	United States	37.78559	-122.39583	address: 303 2nd Street, San Francisco, CA 94107 (10-K); geocoded by Apple 2026-11-30
 Revcontent		Sarasota	United States	27.3364	-82.5307	owner review 2026-11-25
 Roblox	Q67186598	San Mateo	United States	37.5630	-122.3255	no head office in Wikidata
 Roku	Q7360089					
 RTB House	Q24963107					
 Salesforce	Q941127					
 Sectigo	Q141253561	Scottsdale	United States	33.4942	-111.9261	owner review 2026-11-25
-Sentry	Q140835305					
+Sentry	Q140835305	San Francisco	United States	37.79124	-122.39713	address: 45 Fremont Street, San Francisco, CA 94105 (directories); geocoded by Apple 2026-11-30
 Sharethrough		Montreal	Canada	45.5019	-73.5674	owner review 2026-11-25
 Shopify	Q7501150					
 Signal Foundation	Q55074807					
-Singular		San Francisco	United States	37.7749	-122.4194	owner review 2026-11-25
+Singular		San Francisco	United States	37.78078	-122.39455	address: 181 South Park Street, San Francisco, CA 94107 (directories); geocoded by Apple 2026-11-30
 SiriusXM	Q3277465					
-Smaato	Q18378670					
+Smaato	Q18378670	San Francisco	United States	37.78822	-122.40649	address: 240 Stockton Street, San Francisco, CA 94108 (directories); geocoded by Apple 2026-11-30
 SmartBear	Q28406315					
 Snap	Q27022329					
 Sony	Q41187					
 SoundCloud	Q568769	Berlin	Germany	52.5200	13.4050	owner review 2026-11-25
 Sovrn	Q22908948					
 Spotify	Q87067874	Stockholm	Sweden	59.3293	18.0686	Wikidata gives the Luxembourg holding company; operates from Stockholm
-Squarespace	Q7582097					
-Stripe	Q7624104					
-Taboola	Q18154756					
-Tapjoy	Q7684697					
-Teads		New York City	United States	40.7128	-74.0060	owner review 2026-11-25
+Squarespace	Q7582097	New York City	United States	40.72900	-74.00566	address: 225 Varick Street, New York, NY 10014 (well-known address, not searched); geocoded by Apple 2026-11-30
+Stripe	Q7624104	South San Francisco	United States	37.66186	-122.38281	address: 354 Oyster Point Blvd, South San Francisco, CA 94080 (directories (not confirmed in a filing)); geocoded by Apple 2026-11-30
+Taboola	Q18154756	New York City	United States	40.74270	-73.98963	address: 16 Madison Square West, New York, NY 10010 (10-K (16 Madison Square West is 1107 Broadway)); geocoded by Apple 2026-11-30
+Tapjoy	Q7684697	San Francisco	United States	37.79400	-122.39963	address: 353 Sacramento Street, San Francisco, CA 94111 (directories, conflicting); geocoded by Apple 2026-11-30
+Teads		New York City	United States	40.74108	-73.99520	address: 111 West 19th Street, New York, NY 10011 (Teads site); geocoded by Apple 2026-11-30
 Tealium	Q18636415					
 Telegram	Q32049814					
 Tencent	Q860580	Shenzhen	China	22.5431	114.0579	Wikidata gives the Cayman Islands registration; operates from Shenzhen
 The Trade Desk	Q60744565					
 Tripadvisor	Q1770710					
-TripleLift	Q141737098					
-Twilio	Q7858039					
+TripleLift	Q141737098	New York City	United States	40.72815	-73.99313	address: 400 Lafayette Street, New York, NY 10003 (directories, conflicting); geocoded by Apple 2026-11-30
+Twilio	Q7858039	San Francisco	United States	37.79250	-122.39316	address: 101 Spear Street, San Francisco, CA 94105 (10-K (FY2022)); geocoded by Apple 2026-11-30
 Uber	Q780442					
 Valve	Q193559	Bellevue	United States	47.6101	-122.2015	no head office in Wikidata
 Verisign	Q734338					
@@ -154,8 +154,8 @@ Weibo	Q92526	Beijing	China	39.9042	116.4074	no head office in Wikidata
 Wikimedia Foundation	Q180					
 Wix	Q420506					
 X Corp.	Q117617480					
-Yahoo	Q29231846	New York City	United States	40.7128	-74.0060	owner review 2026-11-25
+Yahoo	Q29231846	New York City	United States	40.73060	-73.99151	address: 770 Broadway, New York, NY 10003 (well-known address, not searched); geocoded by Apple 2026-11-30
 Yandex	Q5281					
-Yieldmo	Q19882033					
-Zendesk	Q15401349					
-Zoom	Q94979732	San Jose	United States	37.3382	-121.8863	Wikidata's company item is missing; the software item has no head office
+Yieldmo	Q19882033	New York City	United States	40.74128	-73.99907	address: 218 West 18th Street, New York, NY 10011 (directories); geocoded by Apple 2026-11-30
+Zendesk	Q15401349	San Francisco	United States	37.78228	-122.40953	address: 989 Market Street, San Francisco, CA 94103 (directories, conflicting); geocoded by Apple 2026-11-30
+Zoom	Q94979732	San Jose	United States	37.33283	-121.89492	address: 55 Almaden Boulevard, San Jose, CA 95113 (well-known address, not searched); geocoded by Apple 2026-11-30
