@@ -22,7 +22,12 @@ struct DetailedMapView: NSViewRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator() }
 
     func makeNSView(context: Context) -> MKMapView {
-        let map = MKMapView()
+        let map = HoverMapView()
+        // hover: macOS tooltips did not fire on map dots, so the pointer is tracked and the nearest dot's popover shown
+        map.onHover = { [weak map, coordinator = context.coordinator] point in
+            guard let map else { return }
+            coordinator.hover(at: point, in: map)
+        }
         map.delegate = context.coordinator
         map.appearance = NSAppearance(named: .darkAqua)
         // no shops, restaurants or landmarks: the head offices are the points of interest here
@@ -74,10 +79,7 @@ struct DetailedMapView: NSViewRepresentable {
             }
             if let office = c.offices[line.id] {
                 office.update(line: line, unit: unit)
-                if let view = map.view(for: office) {
-                    view.image = c.officeImage(level: line.level)
-                    view.toolTip = office.tooltip
-                }
+                if let view = map.view(for: office) { view.image = c.officeImage(level: line.level) }
             } else {
                 let office = OfficeAnnotation(line: line, unit: unit)
                 map.addAnnotation(office)
@@ -135,9 +137,6 @@ struct DetailedMapView: NSViewRepresentable {
             update(line: line, unit: unit)
         }
 
-        /// what pointing at the dot shows: the companies, then the city and the count
-        var tooltip: String { [title, subtitle].compactMap { $0 }.joined(separator: "\n") }
-
         func update(line: MapLine, unit: (one: String, many: String)) {
             self.line = line
             let text = line.companies.joined(separator: ", ")
@@ -182,24 +181,51 @@ struct DetailedMapView: NSViewRepresentable {
             if let office = annotation as? OfficeAnnotation {
                 let view = MKAnnotationView(annotation: office, reuseIdentifier: nil)
                 view.image = officeImage(level: office.line.level)
-                // hover: a tooltip; click: a small popover with the companies (owner, 2026-11-30). MapKit's own callout did
-                // not draw on macOS, so it is off
+                // hover or click: a small popover with the companies (owner, 2026-11-30; `hover(at:in:)` and `didSelect`).
+                // MapKit's own callout did not draw on macOS and macOS tooltips did not fire on the dots, so both are off
                 view.canShowCallout = false
-                view.toolTip = office.tooltip
                 view.wantsLayer = true
                 return view
             }
             let view = MKAnnotationView(annotation: annotation, reuseIdentifier: nil)
             view.image = dot(size: 14, color: NSColor(red: 0.40, green: 0.80, blue: 1.0, alpha: 1))
             view.canShowCallout = true
-            view.toolTip = annotation.title ?? nil
             view.canShowCallout = false
             return view
         }
 
         private var popover: NSPopover?
+        /// the dot the pointer rests on; its popover closes when the pointer leaves it
+        private var hovered: MKAnnotation?
+
+        /// the pointer moved over the map (nil: it left): show the popover of a dot within 12 points, close it otherwise
+        func hover(at point: NSPoint?, in map: MKMapView) {
+            var nearest: (annotation: MKAnnotation, distance: CGFloat)?
+            if let point {
+                for annotation in map.annotations {
+                    let p = map.convert(annotation.coordinate, toPointTo: map)
+                    let d = hypot(p.x - point.x, p.y - point.y)
+                    if d < 12, d < (nearest?.distance ?? .infinity) { nearest = (annotation, d) }
+                }
+            }
+            if let found = nearest?.annotation {
+                guard found !== hovered else { return }
+                hovered = found
+                if let view = map.view(for: found) { show(for: view, closesOnClickOutside: false) }
+            } else if hovered != nil {
+                hovered = nil
+                popover?.close()
+            }
+        }
 
         func mapView(_ mapView: MKMapView, didSelect view: MKAnnotationView) {
+            hovered = view.annotation
+            show(for: view, closesOnClickOutside: true)
+            // deselect, so a second click on the same dot opens it again
+            DispatchQueue.main.async { mapView.deselectAnnotation(view.annotation, animated: false) }
+        }
+
+        private func show(for view: MKAnnotationView, closesOnClickOutside: Bool) {
             popover?.close()
             let text: [String]
             if let office = view.annotation as? OfficeAnnotation {
@@ -209,7 +235,8 @@ struct DetailedMapView: NSViewRepresentable {
             }
             guard !text.isEmpty else { return }
             let pop = NSPopover()
-            pop.behavior = .transient
+            // a hover popover must not take clicks away from the map; a clicked one closes on the next click elsewhere
+            pop.behavior = closesOnClickOutside ? .transient : .applicationDefined
             pop.contentViewController = NSHostingController(rootView:
                 VStack(alignment: .leading, spacing: 3) {
                     Text(text[0]).font(.callout.bold())
@@ -217,10 +244,9 @@ struct DetailedMapView: NSViewRepresentable {
                 }
                 .padding(10)
                 .frame(maxWidth: 280, alignment: .leading))
+            pop.animates = false
             pop.show(relativeTo: view.bounds, of: view, preferredEdge: .maxY)
             popover = pop
-            // deselect, so a second click on the same dot opens it again
-            DispatchQueue.main.async { mapView.deselectAnnotation(view.annotation, animated: false) }
         }
 
         func officeImage(level: Double) -> NSImage { dot(size: 10 + 8 * level, color: orange) }
@@ -323,5 +349,30 @@ struct SwitchableMap<Globe: View>: View {
                 .padding(14)
                 .frame(width: 340, alignment: .leading)
             }
+    }
+}
+
+/// an MKMapView that reports where the pointer is, for hover popovers
+final class HoverMapView: MKMapView {
+    var onHover: ((NSPoint?) -> Void)?
+    private var tracking: NSTrackingArea?
+
+    override func updateTrackingAreas() {
+        super.updateTrackingAreas()
+        if let tracking { removeTrackingArea(tracking) }
+        let area = NSTrackingArea(rect: bounds, options: [.mouseMoved, .mouseEnteredAndExited, .activeInActiveApp, .inVisibleRect],
+                                  owner: self, userInfo: nil)
+        addTrackingArea(area)
+        tracking = area
+    }
+
+    override func mouseMoved(with event: NSEvent) {
+        super.mouseMoved(with: event)
+        onHover?(convert(event.locationInWindow, from: nil))
+    }
+
+    override func mouseExited(with event: NSEvent) {
+        super.mouseExited(with: event)
+        onHover?(nil)
     }
 }
