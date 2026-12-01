@@ -8,7 +8,7 @@ A head office, never where the servers are. Head-office data: [COMPANIES.md](COM
 | File | Does |
 |---|---|
 | `Geo.swift` | `GeoPoint`, distance along the surface, great-circle paths (the shortest way over the globe) |
-| `Orthographic.swift` | The globe as seen from space: `project`, `unproject` (for dragging), `projectOntoRim` (land that goes behind the globe follows the edge), `visiblePieces` (a line breaks where it goes behind) |
+| `Orthographic.swift` | The globe as seen from space: `project`, `projectOntoRim` (land that goes behind the globe follows the edge), `visiblePieces` (a line breaks where it goes behind) |
 | `WorldOutline.swift` | Land and country borders, Natural Earth 1:110m (public domain), from `Resources/land.txt` and `borders.txt` |
 | `MapLines.swift` | One line per head-office place; connections to companies at the same place (rounded to about 1 km) share it. Brightness and width grow with the logarithm of the count: faint and 1 point at 1 connection, full and 3 points at 32 or more (owner, 2026-11-25). Connections with no company or no known head office are counted, not drawn. `nearestFirst` orders lines for the Summary's replay |
 | Live activity (`LineActivity` in `GlobeView.swift`) | Each connection as it happens: a white spark with a short tail runs along its line from the start to the head office in 0.7 s (owner, 2026-11-25, chosen from three animated tests: spark, a flash of the line, a ring at the office). A repeat used to only brighten the line a little, too slowly to see. New lines draw in over 0.4 s |
@@ -18,14 +18,6 @@ A head office, never where the servers are. Head-office data: [COMPANIES.md](COM
 - One projection for every view, so "start at the user, zoom out, spin" is one smooth change of centre and zoom
 - Speed (Part 0): about 1.1 ms per frame with 300 lines, offscreen at 1400x900
 - The outline is built by `scripts/build-world-outline.sh` (downloads a pinned release once, outside the repo)
-- A preview draws the globe with made-up traffic to real head offices, for checking the look without the app; the start point is the middle of the contiguous US. From the repo folder:
-
-```sh
-swift build --product tattle && .build/debug/tattle globe-preview ~/Desktop/globe.png && open ~/Desktop/globe.png
-.build/debug/tattle globe-preview ~/Desktop/globe-world.png 30,10 0.42   # centre latitude,longitude and zoom (0.45 = whole globe)
-.build/debug/tattle globe-preview ~/Desktop/globe-live.gif live && open -a Safari ~/Desktop/globe-live.gif     # the camera during a made-up capture, each connection a spark
-.build/debug/tattle globe-preview ~/Desktop/globe-replay.gif replay && open -a Safari ~/Desktop/globe-replay.gif # the Summary's replay
-```
 
 ## Next
 Part 4 (Live, Summary and Map screen), Part 5 (location and the Settings switch). Plan: md/milestone4/PLAN.md (private).

@@ -54,16 +54,6 @@ private let equator0 = GeoPoint(latitude: 0, longitude: 0)
     }
 }
 
-@Test func unprojectUndoesProject() throws {
-    let globe = Orthographic(centre: GeoPoint(latitude: 30, longitude: 20), radius: 250, originX: 400, originY: 300)
-    for place in [GeoPoint(latitude: 45, longitude: 10), GeoPoint(latitude: 10, longitude: 60), GeoPoint(latitude: -20, longitude: 0)] {
-        let p = try #require(globe.project(place))
-        let back = try #require(globe.unproject(x: p.x, y: p.y))
-        #expect(abs(back.latitude - place.latitude) < 1e-6 && abs(back.longitude - place.longitude) < 1e-6)
-    }
-    #expect(globe.unproject(x: 400 + 251, y: 300) == nil)
-}
-
 @Test func farSidePointsGoOntoTheRim() {
     let globe = Orthographic(centre: GeoPoint(latitude: 0, longitude: 0), radius: 100, originX: 0, originY: 0)
     let rim = globe.projectOntoRim(GeoPoint(latitude: 0, longitude: 120))

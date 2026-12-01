@@ -88,5 +88,4 @@ public struct PublicSuffixList: Sendable {
         return (1, nil)
     }
 
-    func suffixLength(of labels: [String]) -> Int { suffixMatch(of: labels).length }
 }

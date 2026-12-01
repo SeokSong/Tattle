@@ -160,7 +160,7 @@ final class AppModel: ObservableObject {
     /// started for screenshots or the live demo: made-up or recorded data, the default start, nothing saved
     static var isDemoRun: Bool {
         let env = ProcessInfo.processInfo.environment
-        return env["TATTLE_DEMO_MAP"] == "1" || env["TATTLE_DEMO_LIVE"] != nil || env["TATTLE_DEMO_SUMMARY"] == "1"
+        return env["TATTLE_DEMO_MAP"] == "1" || env["TATTLE_DEMO_LIVE"] == "made-up" || env["TATTLE_DEMO_SUMMARY"] == "1"
     }
     /// the sidebar: the Map screen only while the map is on
     var sidebarItems: [SidebarItem] { SidebarItem.allCases.filter { $0 != .map || showMap } }
@@ -227,8 +227,8 @@ final class AppModel: ObservableObject {
         }
         // the map was left on last time: ask now. demo runs keep the default start, so screenshots never show a place
         if showMap && !Self.isDemoRun { mapLocation.request() }
-        // demo of the live map: replays a capture file through the Live screen at its real pace (no phone, nothing saved)
-        if let path = ProcessInfo.processInfo.environment["TATTLE_DEMO_LIVE"] { demoLive(path: path) }
+        // demo of the live map: made-up phone activity through the real map code (no phone, nothing saved)
+        if ProcessInfo.processInfo.environment["TATTLE_DEMO_LIVE"] == "made-up" { demoMadeUpTraffic() }
         // TATTLE_START_SCREEN opens a screen by name (for screenshots without clicking): summary, connect, live,
         // sessions, import, settings
         if let name = ProcessInfo.processInfo.environment["TATTLE_START_SCREEN"]?.lowercased(),
@@ -483,29 +483,13 @@ final class AppModel: ObservableObject {
 
     // MARK: demo of the live map
 
-    /// `TATTLE_DEMO_LIVE=<capture.pcapng>`: plays a capture file through the real pipeline at the pace it was
-    /// recorded, with the same 2-second flush and Live refresh as a phone capture, so names arrive as they would live.
-    /// no store, no phone; for checking the live map
-    private func demoLive(path: String) {
-        showMap = true
-        selection = .live
-        captureState = .capturing(since: Date())
-        if path == "made-up" { return demoMadeUpTraffic() }
-        let session = CaptureSession(id: UUID(), startedAt: Date(), source: "demo", watchVersion: "demo")
-        let pipeline = CapturePipeline(store: nil, session: session, retainFlows: true)
-        self.pipeline = pipeline
-        mapFeed.reset()
-        startRefreshing()
-        Task {
-            await pipeline.startFlushTimer()
-            _ = try? await pipeline.run(PacedPacketSource(file: FilePacketSource(url: URL(fileURLWithPath: path))))
-        }
-    }
-
     /// `TATTLE_DEMO_LIVE=made-up`: made-up phone activity for the demo video: three made-up apps open connections to real
     /// public companies' well-known domains, North America first, then Europe and Asia, through the real map code and
     /// Live tables. no phone, no capture file, nothing saved (the recorded test captures were too quiet to film)
     private func demoMadeUpTraffic() {
+        showMap = true
+        selection = .live
+        captureState = .capturing(since: Date())
         // when each company is first contacted (seconds), which made-up app, which domain, and how often it repeats
         let plan: [(at: Double, app: String, host: String, repeats: Int)] = [
             (1, "Pinwheel", "www.google.com", 30), (2, "Pinwheel", "graph.facebook.com", 18), (3.5, "Quillnote", "s3.amazonaws.com", 14),

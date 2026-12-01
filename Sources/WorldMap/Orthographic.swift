@@ -55,22 +55,6 @@ public struct Orthographic: Sendable, Equatable {
         return (originX + radius * x / r, originY - radius * y / r)
     }
 
-    /// the place under a view point, or nil off the globe (for dragging on the Map screen)
-    public func unproject(x: Double, y: Double) -> GeoPoint? {
-        let px = (x - originX) / radius, py = (originY - y) / radius
-        let rho = (px * px + py * py).squareRoot()
-        guard rho <= 1 else { return nil }
-        guard rho > 1e-12 else { return centre }
-        let c = asin(rho)
-        let cla = centre.latitude * .pi / 180, clo = centre.longitude * .pi / 180
-        let la = asin(cos(c) * sin(cla) + py * sin(c) * cos(cla) / rho)
-        let lo = clo + atan2(px * sin(c), rho * cos(cla) * cos(c) - py * sin(cla) * sin(c))
-        var lon = lo * 180 / .pi
-        while lon > 180 { lon -= 360 }
-        while lon < -180 { lon += 360 }
-        return GeoPoint(latitude: la * 180 / .pi, longitude: lon)
-    }
-
     /// a line as pieces that are on the visible side; a piece ends where the line goes behind the globe
     public func visiblePieces(_ line: [GeoPoint]) -> [[(x: Double, y: Double)]] {
         var pieces: [[(x: Double, y: Double)]] = []
