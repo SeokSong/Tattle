@@ -79,7 +79,7 @@ These are deliberate limits, or limits of the platform. They are not bugs.
 - **No decryption, no content.** Only DNS answers, TLS/QUIC server names, packet headers and sizes are read. Tattle never parses plain-HTTP bodies, but a diagnostic file (below) contains them.
 - **Raw packets stay off the disk unless the diagnostic switch is on.** tcpdump streams to Tattle through a pipe, and each packet is dropped once decoded. The only exception is a capped buffer (5 packets or 16 KB per connection) that holds packets until the hostname is found. Saving raw packets is a separate opt-in diagnostic switch that is off at every launch. When it is on, the whole stream, including any plain-HTTP bodies, is written to a file in a private `diagnostics` folder next to the database. The app deletes those files after 24 hours and with "Delete all"; the command-line tool does not delete its file.
 - **Device identifier never stored.** The phone's UDID exists only in memory and in a short-lived 0600 script. The database stores a salted SHA-256 hash, and logs and error messages never contain the UDID.
-- **Local only.** The app and the command-line tool make no network requests, with one exception: when the map is turned on, its "Detailed" view (the default on Live, the Summary and the Map screen) is Apple Maps, whose map tiles load from Apple, so Apple sees the areas you view; nothing else is sent. The "Globe" view on each is drawn offline, and with the map off nothing loads. Company data ships inside the app; only developer scripts (`scripts/fetch-tracker-list.sh`, `scripts/audit-references.sh`) download the public lists, and never with your data. The database is created with 0600 permissions in a 0700 directory.
+- **Local only.** The app and the command-line tool make no network requests, with one exception: when the map is turned on, its "Detailed" view (the default on Live, the Summary and the Map screen) is Apple Maps, whose map tiles load from Apple, so Apple sees the areas you view; nothing else is sent. The "Globe" view on each is drawn offline, and with the map off nothing loads. Company data ships inside the app; only developer scripts (`scripts/fetch-tracker-list.sh`, `scripts/audit-references.sh`, `scripts/hq-data.swift`, `scripts/geocode-addresses.swift`) download public data, and never with your data. The database is created with 0600 permissions in a 0700 directory.
 - **Limited retention.** Sessions expire after 7 days, and "Delete all" removes every stored session and every diagnostic file made by the app.
 - **Root access kept narrow.** The app itself never runs as root. At Start it runs a generated script through the macOS admin dialog. The script does three things only: start RVI, run tcpdump on that one interface, and stop both. It tears RVI down on every exit path, and its log is kept for debugging.
 - **Nothing is guessed.** "Unknown app" and "unknown hostname" are separate states. A DNS answer is shown as evidence, not as proof that the app connected.
@@ -113,7 +113,7 @@ Full list: [md/STORAGE.md](md/STORAGE.md#data-inventory).
 | Throughput (full pipeline, release build) | About 610,000 to 635,000 packets/s (Milestone 1: about 620,000 to 660,000 on the same machine, within 10%). A busy phone produces about 1,500 packets/s |
 | Live captures on a phone | Streams, attributes and stops cleanly. In one 3-minute run: 26,916 packets, 0 malformed |
 | 30-minute capture of normal use (browsing, video, phone locked) | 551,475 packets, 1,286 connections, 0 packets dropped. Memory stayed between 8.5 and 13.3 MB and was flat over the last 20 minutes (about 0.03 MB per hour). Stopped cleanly at 30 minutes |
-| Tests | 707 (Swift Testing). They use hand-built captures, fake `rvictl`/`tcpdump` scripts and real fixture captures kept outside the repo |
+| Tests | 735 (Swift Testing). They use hand-built captures, fake `rvictl`/`tcpdump` scripts and real fixture captures kept outside the repo |
 
 ### Milestone 2 results
 
@@ -152,6 +152,21 @@ Measured 2026-11-22 to 2026-11-25 on the six fixture captures, made-up test data
 | Privacy | No network code in `Sources/`; the repo guard passes; every database table is in the storage inventory; "Delete all" empties every table | tests |
 
 Not done in Milestone 3: a destination map, an iPhone app and an exported report (all moved to a later milestone).
+
+### Milestone 4 results
+
+Measured 2026-11-25 to 2026-11-30 on made-up demo data, the fixture captures and the owner's phone.
+
+| Measure | Milestone 4 | How |
+|---|---|---|
+| Head offices known | Curated parent companies: 160 of 160. AdGuard tracker companies: 331 of 2,454. A company with no head office is not drawn, and the map says how many | Wikidata, `scripts/hq-data.swift`; well-known offices placed at their buildings by `scripts/geocode-addresses.swift` |
+| Drawing the globe | 1.1 ms per frame with 300 lines, 2.2 ms with 1,000 (smooth needs under 16 ms) | offscreen timing |
+| Map cost on the packet path | None: 3 back-to-back pairs, 635,000 packets/s average against 637,000 for the Milestone 2 build (0.3% slower) and 675,000 for the pre-Milestone 2 tool (5.8% slower) | `scripts/bench-pairs.sh` |
+| Live map on a real phone | Lines and sparks appear during the capture; the feed is checked every 0.5 s; name lookups are never drawn | the owner's phone |
+| Your location | Asked only when the map is on; rounded to about 10 km, kept in memory only. Refused or off: a labelled default location, never an error | tests and the owner's Mac |
+| Privacy | No network code in `Sources/`; the only traffic is Apple Maps tiles in the Detailed view; location never written to disk | code search and tests |
+
+Not done in Milestone 4: server locations (CDN addresses mislead), an iPhone app and an exported report.
 
 ### Baseline for Milestone 2
 
@@ -227,8 +242,8 @@ Design notes for each part are in [md/](md/). Start with [OVERVIEW.md](md/OVERVI
 
 ## Status
 
-Milestone 3 is done: each app's connections are named by company and category, the iPhone's App Privacy Report can be imported next to Mac captures, and the Mac app shows a plain-language summary per app with a letter grade, a filter, per-connection detail and an optional data-amounts switch. No Milestone 4 is planned yet; candidates are in [OVERVIEW.md](md/OVERVIEW.md#current-status).
+Milestone 4 is done: an optional map shows where the companies each app talks to are based, live during a capture and for the whole Summary, on Apple Maps or an offline globe. Milestone 3 before it named each app's connections by company and category, imported the iPhone's App Privacy Report and added a plain-language summary per app with a letter grade. Possible next steps are in [OVERVIEW.md](md/OVERVIEW.md#current-status).
 
 ## Licence
 
-Tattle's code is MIT ([LICENSE](LICENSE)). Bundled data keeps its own licence: the Public Suffix List (MPL 2.0) and the AdGuard companiesdb tracker list (CC BY-SA 4.0, based on Whotracks.me), which lives in its own folder, [Sources/Companies/Resources/tracker/](Sources/Companies/Resources/tracker/). Credits and licence texts are in [NOTICES.txt](Sources/Companies/Resources/NOTICES.txt).
+Tattle's code is MIT ([LICENSE](LICENSE)). Bundled data keeps its own licence: the Public Suffix List (MPL 2.0) and the AdGuard companiesdb tracker list (CC BY-SA 4.0, based on Whotracks.me), which lives in its own folder, [Sources/Companies/Resources/tracker/](Sources/Companies/Resources/tracker/). The company map uses Natural Earth (public domain) and head offices from Wikidata (CC0). Credits and licence texts are in [NOTICES.txt](Sources/Companies/Resources/NOTICES.txt).

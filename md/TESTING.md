@@ -1,6 +1,6 @@
 # Testing
 
-**Status:** 707 tests, green with fixtures (2026-11-25; Milestone 3 done). Milestone 2 ended at 389. Four scripted captures are the fixture set; the baseline is frozen in `Tests/Expected/`.
+**Status:** 735 tests, green with fixtures (2026-11-30; Milestone 4 done). Milestone 2 ended at 389. Four scripted captures are the fixture set; the baseline is frozen in `Tests/Expected/`.
 
 ## Approach
 
