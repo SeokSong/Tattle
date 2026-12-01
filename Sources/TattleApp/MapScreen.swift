@@ -17,10 +17,10 @@ struct LiveMap: View {
 /// (owner, 2026-11-25: interaction only here)
 struct MapScreen: View {
     @EnvironmentObject private var model: AppModel
-    /// Globe (offline, drawn by Tattle) or Detailed (Apple Maps: streets and buildings; tiles load from Apple). starts on
-    /// the globe each time, so nothing loads from Apple unless the user asks (owner, 2026-11-30). demo screenshots can
-    /// open on it with TATTLE_DEMO_DETAILED=1
-    @State private var detailed = AppModel.isDemoRun && ProcessInfo.processInfo.environment["TATTLE_DEMO_DETAILED"] == "1"
+    /// Detailed (Apple Maps: streets and buildings; tiles load from Apple) or Globe (offline, drawn by Tattle). opens on
+    /// Detailed (owner, 2026-11-30: the switch was easy to miss and the globe cannot zoom to the street). demo runs open
+    /// on the globe unless TATTLE_DEMO_DETAILED=1, so screenshots load nothing from Apple by accident
+    @State private var detailed = AppModel.isDemoRun ? ProcessInfo.processInfo.environment["TATTLE_DEMO_DETAILED"] == "1" : true
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -28,8 +28,8 @@ struct MapScreen: View {
                 Text(model.isCapturing ? "Map · this capture" : "Map · everything in the Summary").font(.headline).foregroundStyle(.secondary)
                 Spacer()
                 Picker("", selection: $detailed) {
-                    Text("Globe").tag(false)
                     Text("Detailed").tag(true)
+                    Text("Globe").tag(false)
                 }
                 .pickerStyle(.segmented)
                 .frame(width: 200)
@@ -48,7 +48,7 @@ struct MapScreen: View {
                     MapPanel(mode: .interactive, lines: map.lines, start: model.mapStart,
                              notDrawnText: MapText.notDrawnApps(map.notDrawn), unit: ("app", "apps"))
                 }
-                Text("Drag to turn the globe, pinch or use the buttons to zoom, point at a head office to see its companies. Detailed shows streets and buildings.")
+                Text("Drag to turn the globe, pinch or use the buttons to zoom, point at a head office to see its companies. Detailed zooms down to the street.")
                     .font(.caption).foregroundStyle(.secondary)
             }
         }

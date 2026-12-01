@@ -185,6 +185,6 @@ Target `TattleApp` (SwiftUI, SwiftPM executable, no app bundle yet; run with `sw
 ## Detailed map (PR 22, owner 2026-11-30)
 
 - The Map screen has a Globe / Detailed switch. Detailed is Apple Maps (`DetailedMapView`, an `MKMapView`): streets and buildings, zoom down to a block, for places like the Bay Area where many head offices are close together. Dark style, points of interest hidden, curved (geodesic) lines from the start to each head office, brighter and thicker with repeats; click a dot for its companies, city and count
-- Map tiles load from Apple, so Apple sees the areas viewed; nothing else is sent. The screen always opens on the globe, so nothing loads unless the user picks Detailed. Live and the Summary keep the offline globe. The README's "no network requests" line names this exception
+- Map tiles load from Apple, so Apple sees the areas viewed; nothing else is sent. The screen opens on Detailed (owner, 2026-11-30: the switch was easy to miss); the Globe is one click away and loads nothing. Demo runs open on the globe unless `TATTLE_DEMO_DETAILED=1`. Live and the Summary keep the offline globe. The README's "no network requests" line names this exception
 - Head offices use the building's coordinates where Wikidata has them (see COMPANIES.md)
 - Demo screenshots: `TATTLE_DEMO_DETAILED=1 TATTLE_DEMO_MAP=1 scripts/demo-screenshot.sh ~/Desktop/detailed.png 12 map`
