@@ -36,7 +36,7 @@ let package = Package(
         // the company map (Milestone 4): globe math, the world outline (Natural Earth, public domain) and the drawing
         .target(name: "WorldMap", dependencies: ["Companies"], resources: [.copy("Resources")]),
         .target(name: "Capture", dependencies: ["PCAPNG", "Storage", "Pipeline"]),
-        .executableTarget(name: "TattleCLI", dependencies: ["PCAPNG", "Storage", "Pipeline", "Capture", "Report", "Companies", "Summary", "WorldMap"]),
+        .executableTarget(name: "TattleCLI", dependencies: ["PCAPNG", "Storage", "Pipeline", "Capture", "Report", "Companies", "Summary"]),
         .executableTarget(
             name: "TattleApp",
             dependencies: ["PCAPNG", "PacketDecoder", "Flows", "Domains", "Storage", "Attribution", "Pipeline", "Capture", "Report", "Companies", "Summary", "WorldMap"]

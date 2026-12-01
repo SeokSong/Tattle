@@ -61,7 +61,6 @@ struct ProcessGrouping: Equatable {
     /// one row per set-aside category, always both, each with its process rows in `children`
     var setAside: [ProcessRow] = []
 
-    var phonePackets: Int { rows.reduce(0) { $0 + $1.packets } }
     var phoneBytes: Int { rows.reduce(0) { $0 + $1.ipBytes } }
     var setAsideBytes: Int { setAside.reduce(0) { $0 + $1.ipBytes } }
 }

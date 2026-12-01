@@ -108,13 +108,6 @@ public enum QUICInitial {
 
     // MARK: packet
 
-    /// decrypts the first Initial packet of the datagram and returns its crypto frames as (offset, data).
-    /// nil when it is not a client Initial or does not decrypt
-    static func cryptoFrames(inDatagram d: [UInt8]) -> [(Int, [UInt8])]? {
-        if case .frames(let f) = inspect(datagram: d) { return f }
-        return nil
-    }
-
     /// classifies one datagram and decrypts its first Initial packet when it is a v1 / v2 client Initial
     public static func inspect(datagram d: [UInt8]) -> DatagramOutcome {
         guard d.count >= 5, d[0] & 0xC0 == 0xC0 else { return .notInitial }

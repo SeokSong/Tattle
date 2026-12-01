@@ -110,13 +110,6 @@ struct DetailedMapView: NSViewRepresentable {
             map.setVisibleMapRect(everything, edgePadding: padding, animated: true)
         }
 
-        // demo screenshots only: open the named company's popover, to check it draws without clicking
-        if AppModel.isDemoRun, let name = ProcessInfo.processInfo.environment["TATTLE_DEMO_SELECT"], !c.demoSelected,
-           let office = c.offices.values.first(where: { $0.line.companies.contains(name) }) {
-            c.demoSelected = true
-            DispatchQueue.main.asyncAfter(deadline: .now() + 3) { map.selectAnnotation(office, animated: false) }
-        }
-
         // a pulse on the head office for every connection seen since the last update
         for event in events where event.time > c.lastPulse && event.time <= Date().addingTimeInterval(0.6) {
             if let office = c.offices[event.id], let view = map.view(for: office) { c.pulse(view) }
@@ -161,7 +154,6 @@ struct DetailedMapView: NSViewRepresentable {
         /// when the user last moved the map; a move Tattle makes itself is not counted
         var lastUserMove = Date.distantPast
         var programmatic = false
-        var demoSelected = false
         private let orange = NSColor(red: 1.0, green: 0.62, blue: 0.20, alpha: 1)
 
         func mapView(_ mapView: MKMapView, regionDidChangeAnimated animated: Bool) {

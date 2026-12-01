@@ -25,10 +25,10 @@ struct MapPanel: View {
     /// what a line's count counts: connections (live) or apps (the Summary)
     var unit = (one: "connection", many: "connections")
 
+    /// where the user turned and zoomed the globe to. only a drag, pinch or zoom button sets it
     @State private var camera: GlobeCamera?
-    /// the live world view's last aim: held when nothing happens, so a quiet moment never freezes a move half done
-    @State private var aim: GlobeCamera?
-    @State private var lastFrame: Date?
+    /// what the frames move, kept in a reference so a frame can update it while it draws
+    @State private var motion = GlobeMotion()
     @State private var replayStarted = Date()
     /// the Map screen: where the user turned the globe to, and the zoom
     @State private var dragFrom: GlobeCamera?
@@ -45,7 +45,7 @@ struct MapPanel: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             GeometryReader { geo in
-                TimelineView(.animation(paused: mode == .interactive && dragFrom == nil && hover == nil && camera != nil)) { context in
+                TimelineView(.animation(paused: mode == .interactive && dragFrom == nil && hover == nil)) { context in
                     let now = context.date
                     let shown = frame(now: now)
                     GlobeView(centre: shown.camera.centre, zoom: shown.camera.zoom, lines: lines.lines, start: start.point,
@@ -97,19 +97,18 @@ struct MapPanel: View {
 
     /// the camera and the line state for one frame
     private func frame(now: Date) -> (camera: GlobeCamera, progress: [String: Double], activity: [LineActivity]) {
-        let dt = lastFrame.map { min(0.1, now.timeIntervalSince($0)) } ?? 0
+        let dt = motion.lastFrame.map { min(0.1, now.timeIntervalSince($0)) } ?? 0
         var progress: [String: Double] = [:], activity: [LineActivity] = [], target: GlobeCamera
         // the user's own view is applied as it is, never eased
         var direct = mode == .interactive
-        var newAim = aim
         switch mode {
         case .live where lastInput.map { now.timeIntervalSince($0) < Self.userHold } ?? false:
             // the user is looking around: the view stays where they put it; lines and sparks go on
             progress = firstSeen.mapValues { min(1, max(0, now.timeIntervalSince($0) / 0.4)) }
             activity = events.map { LineActivity(lineID: $0.id, age: now.timeIntervalSince($0.time)) }
-            target = camera ?? CameraDirector.target(start: start.point, lines: lines.lines)
+            target = camera ?? userBase
             direct = true
-            newAim = target
+            motion.aim = target
         case .live:
             progress = firstSeen.mapValues { min(1, max(0, now.timeIntervalSince($0) / 0.4)) }
             activity = events.map { LineActivity(lineID: $0.id, age: now.timeIntervalSince($0.time)) }
@@ -121,12 +120,12 @@ struct MapPanel: View {
                 if let follow = CameraDirector.follow(start: start.point, recent: recentIDs.compactMap { byID[$0] }) {
                     target = follow
                 } else {
-                    target = aim ?? CameraDirector.target(start: start.point, lines: drawn)
+                    target = motion.aim ?? CameraDirector.target(start: start.point, lines: drawn)
                 }
-                newAim = target
+                motion.aim = target
             } else {
                 target = CameraDirector.target(start: start.point, lines: drawn)
-                newAim = nil
+                motion.aim = nil
             }
         case .replay:
             let replay = Replay(lines: lines, start: start.point)
@@ -136,15 +135,15 @@ struct MapPanel: View {
         case .interactive:
             target = camera ?? CameraDirector.target(start: start.point, lines: lines.lines)
         }
-        let current = camera ?? target
-        let next = direct ? target : CameraDirector.step(from: current, to: target, seconds: dt)
-        DispatchQueue.main.async {
-            // a drag or pinch in progress owns the camera; a frame drawn just before it must not undo it
-            if dragFrom == nil { camera = next }
-            if aim != newAim { aim = newAim }
-            lastFrame = now
-        }
+        let next = direct ? target : CameraDirector.step(from: motion.shown ?? target, to: target, seconds: dt)
+        motion.shown = next
+        motion.lastFrame = now
         return (next, progress, activity)
+    }
+
+    /// where a drag, pinch or zoom starts from: the view on screen
+    private var userBase: GlobeCamera {
+        motion.shown ?? camera ?? CameraDirector.target(start: start.point, lines: lines.lines)
     }
 
     // MARK: turning and zooming (the Map screen, and a live map)
@@ -152,7 +151,7 @@ struct MapPanel: View {
     private func drag(size: CGSize) -> some Gesture {
         DragGesture()
             .onChanged { value in
-                let base = dragFrom ?? camera ?? CameraDirector.target(start: start.point, lines: lines.lines)
+                let base = dragFrom ?? userBase
                 if dragFrom == nil { dragFrom = base }
                 lastInput = Date()
                 // one view-width of drag turns the globe by the angle the view spans
@@ -168,7 +167,7 @@ struct MapPanel: View {
     private var pinch: some Gesture {
         MagnificationGesture()
             .onChanged { scale in
-                let base = dragFrom ?? camera ?? CameraDirector.target(start: start.point, lines: lines.lines)
+                let base = dragFrom ?? userBase
                 if dragFrom == nil { dragFrom = base }
                 lastInput = Date()
                 camera = GlobeCamera(centre: base.centre, zoom: clampZoom(base.zoom * scale))
@@ -182,7 +181,7 @@ struct MapPanel: View {
             Button { zoom(by: 1.4) } label: { Image(systemName: "plus.magnifyingglass") }
             Button {
                 // back to the start (Map screen), or back to following connections now (Live)
-                camera = mode == .live ? camera : nil
+                camera = nil
                 lastInput = nil
             } label: { Label(mode == .live ? "Follow" : "Reset", systemImage: mode == .live ? "scope" : "arrow.counterclockwise") }
                 .help(mode == .live ? "Follow new connections again now" : "Back to the starting view")
@@ -191,7 +190,7 @@ struct MapPanel: View {
     }
 
     private func zoom(by factor: Double) {
-        let base = camera ?? CameraDirector.target(start: start.point, lines: lines.lines)
+        let base = userBase
         lastInput = Date()
         camera = GlobeCamera(centre: base.centre, zoom: clampZoom(base.zoom * factor))
     }
@@ -230,4 +229,14 @@ struct MapPanel: View {
             }
         }
     }
+}
+
+/// the globe's moving parts. a class, so drawing a frame can update them without changing SwiftUI state mid-draw
+/// (they used to be set a moment later from the frame, which could undo a drag that had just begun)
+private final class GlobeMotion {
+    /// the camera on screen in the last frame
+    var shown: GlobeCamera?
+    /// the live world view's last aim: held when nothing happens, so a quiet moment never freezes a move half done
+    var aim: GlobeCamera?
+    var lastFrame: Date?
 }
