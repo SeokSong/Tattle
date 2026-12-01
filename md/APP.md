@@ -188,3 +188,6 @@ Target `TattleApp` (SwiftUI, SwiftPM executable, no app bundle yet; run with `sw
 - Map tiles load from Apple, so Apple sees the areas viewed; nothing else is sent. The screen opens on Detailed (owner, 2026-11-30: the switch was easy to miss); the Globe is one click away and loads nothing. Demo runs open on the globe unless `TATTLE_DEMO_DETAILED=1`. Live and the Summary keep the offline globe. The README's "no network requests" line names this exception
 - Head offices use the building's coordinates where Wikidata has them (see COMPANIES.md)
 - Demo screenshots: `TATTLE_DEMO_DETAILED=1 TATTLE_DEMO_MAP=1 scripts/demo-screenshot.sh ~/Desktop/detailed.png 12 map`
+
+- Live and the Summary have the same Detailed / Globe switch, opening on Detailed (owner, 2026-11-30; `SwitchableMap`). Live on Apple Maps: each connection pulses its head-office dot (a ring that grows and fades), and new lines make the view glide to take them in, unless the user moved the map in the last 10 s. The Summary on Apple Maps shows every line at once; its near-to-far replay stays on the globe. The map updates in place (lines added, or redrawn when their count changes), never rebuilt
+- Apple's Maps logo and Legal link (bottom left) must stay visible: the "Default location" label sits top left on Apple Maps

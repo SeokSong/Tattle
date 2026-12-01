@@ -19,8 +19,7 @@ struct SummaryView: View {
                     } else {
                         if model.showMap {
                             let map = model.summaryMap
-                            MapPanel(mode: .replay, lines: map.lines, start: model.mapStart,
-                                     notDrawnText: MapText.notDrawnApps(map.notDrawn), unit: ("app", "apps"))
+                            SummaryMap(lines: map.lines, notDrawn: map.notDrawn, start: model.mapStart)
                                 .frame(height: 380)
                         }
                         VStack(alignment: .leading, spacing: 4) {

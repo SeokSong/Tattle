@@ -19,6 +19,8 @@ struct MapStart: Equatable {
 /// the words under every map
 enum MapText {
     static let notServers = "Lines go to company head offices, not to the servers the data went to."
+    static let appleMaps = "Detailed is Apple Maps: its map tiles load from Apple, which sees the areas you view. Nothing else is sent. Globe is Tattle's own offline drawing."
+    static let detailedControls = "Drag to move, pinch, scroll or the + and - buttons to zoom, click a dot for its companies."
     static let liveControls = "Drag to turn the globe, pinch or use the buttons to zoom. It follows new connections again 10 seconds after you stop, or at once with Follow."
     static let defaultStart = "Default location: Colorado Springs. Allow location in System Settings to start from your place."
 

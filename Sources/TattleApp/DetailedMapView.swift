@@ -1,16 +1,23 @@
 import AppKit
 import MapKit
+import QuartzCore
 import SwiftUI
 import WorldMap
 
-/// the Map screen's detailed view (owner, 2026-11-30): Apple Maps, down to streets and buildings, for zooming into places
-/// like the Bay Area where many head offices are close together. map tiles load from Apple, so this view is only on the
-/// Map screen and only when the user picks "Detailed"; the globe on Live and the Summary stays offline
+/// the detailed map (owner, 2026-11-30): Apple Maps, down to streets and buildings, on Live, the Summary and the Map
+/// screen, each with a Detailed / Globe switch. map tiles load from Apple, so Apple sees the areas viewed; the globe is
+/// Tattle's own offline drawing. updated in place, never rebuilt: live refreshes come every half second
 struct DetailedMapView: NSViewRepresentable {
     let lines: [MapLine]
     let start: MapStart
     /// what a line's count counts: connections or apps
     var unit = (one: "connection", many: "connections")
+    /// live only: connections as they happen, each pulses its head office dot
+    var events: [(id: String, time: Date)] = []
+    /// live only: glide to take in new lines, unless the user moved the map in the last `userHold` seconds
+    var follow = false
+
+    static let userHold: TimeInterval = 10
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
@@ -29,61 +36,124 @@ struct DetailedMapView: NSViewRepresentable {
     func updateNSView(_ map: MKMapView, context: Context) {
         let c = context.coordinator
         c.unit = unit
-        // redraw only when something changed: the lines, their counts, or the start
-        let signature = lines.map { "\($0.id):\($0.count)" }.joined(separator: ",") + "|\(start.point.latitude),\(start.point.longitude)"
-        guard signature != c.signature else { return }
-        c.signature = signature
-        map.removeOverlays(map.overlays)
-        map.removeAnnotations(map.annotations)
-        c.lines = [:]
         let from = CLLocationCoordinate2D(latitude: start.point.latitude, longitude: start.point.longitude)
-        var bounds = MKMapRect.null
+
+        // the start: one dot, moved if the start changes (location arriving after the default)
+        if c.startKey != "\(from.latitude),\(from.longitude)" {
+            c.startKey = "\(from.latitude),\(from.longitude)"
+            map.removeOverlays(map.overlays)
+            c.paths = [:]
+            c.drawnCounts = [:]
+            if let me = c.me { map.removeAnnotation(me) }
+            let me = MKPointAnnotation()
+            me.coordinate = from
+            map.addAnnotation(me)
+            c.me = me
+        }
+        c.me?.title = start.isDefault ? "Default location: Colorado Springs" : "Your area (rounded to about 10 km)"
+
+        // lines: added once, redrawn only when their count changes; removed when gone (a new capture)
+        let now = Set(lines.map(\.id))
+        for id in Array(c.paths.keys) where !now.contains(id) {
+            if let path = c.paths.removeValue(forKey: id) { map.removeOverlay(path) }
+            if let office = c.offices.removeValue(forKey: id) { map.removeAnnotation(office) }
+            c.drawnCounts[id] = nil
+        }
+        var added = false
         for line in lines {
-            let to = CLLocationCoordinate2D(latitude: line.to.latitude, longitude: line.to.longitude)
-            // the shortest path over the Earth, drawn curved on the flat map
-            let path = MKGeodesicPolyline(coordinates: [from, to], count: 2)
-            // the line rides along by id: MKGeodesicPolyline is made by a factory, so a subclass's own stored properties are
-            // never set up (a subclass with `var line` crashed when freed)
-            path.title = line.id
             c.lines[line.id] = line
-            map.addOverlay(path)
-            bounds = bounds.union(path.boundingMapRect)
-            let office = OfficeAnnotation(line: line, unit: unit)
-            map.addAnnotation(office)
+            if c.drawnCounts[line.id] != line.count {
+                if let old = c.paths[line.id] { map.removeOverlay(old) } else { added = true }
+                // the shortest path over the Earth, drawn curved; it carries its line by id (MKGeodesicPolyline is made by a
+                // factory, so a subclass's own stored properties are never set up: a subclass crashed when freed)
+                let path = MKGeodesicPolyline(coordinates: [from, CLLocationCoordinate2D(latitude: line.to.latitude, longitude: line.to.longitude)], count: 2)
+                path.title = line.id
+                map.addOverlay(path)
+                c.paths[line.id] = path
+                c.drawnCounts[line.id] = line.count
+            }
+            if let office = c.offices[line.id] {
+                office.update(line: line, unit: unit)
+                if let view = map.view(for: office) { view.image = c.officeImage(level: line.level) }
+            } else {
+                let office = OfficeAnnotation(line: line, unit: unit)
+                map.addAnnotation(office)
+                c.offices[line.id] = office
+            }
         }
-        let me = MKPointAnnotation()
-        me.coordinate = from
-        me.title = start.isDefault ? "Default location: Colorado Springs" : "Your area (rounded to about 10 km)"
-        map.addAnnotation(me)
-        // the first time, show every line; after that the view stays where the user put it
-        if !c.fitted, !bounds.isNull {
-            map.setVisibleMapRect(bounds, edgePadding: NSEdgeInsets(top: 40, left: 40, bottom: 40, right: 40), animated: false)
-            c.fitted = true
+
+        // the first time, show every line; live, glide to take in new ones unless the user moved the map lately
+        let everything = c.paths.values.reduce(MKMapRect.null) { $0.union($1.boundingMapRect) }
+        let padding = NSEdgeInsets(top: 50, left: 50, bottom: 50, right: 50)
+        if !c.fitted, !everything.isNull {
+            // a map not laid out yet has no size and ignores the fit: try again once it has one
+            if map.bounds.width > 10, map.bounds.height > 10 {
+                c.programmatic = true
+                map.setVisibleMapRect(everything, edgePadding: padding, animated: false)
+                c.fitted = true
+            } else {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak map] in
+                    guard let map, !c.fitted, map.bounds.width > 10 else { return }
+                    c.programmatic = true
+                    map.setVisibleMapRect(everything, edgePadding: padding, animated: false)
+                    c.fitted = true
+                }
+            }
+        } else if follow, added, !everything.isNull, Date().timeIntervalSince(c.lastUserMove) > Self.userHold,
+                  !map.visibleMapRect.contains(everything) {
+            c.programmatic = true
+            map.setVisibleMapRect(everything, edgePadding: padding, animated: true)
         }
+
+        // a pulse on the head office for every connection seen since the last update
+        for event in events where event.time > c.lastPulse && event.time <= Date().addingTimeInterval(0.6) {
+            if let office = c.offices[event.id], let view = map.view(for: office) { c.pulse(view) }
+        }
+        if let newest = events.map(\.time).max(), newest > c.lastPulse { c.lastPulse = newest }
     }
 
     final class OfficeAnnotation: NSObject, MKAnnotation {
-        let line: MapLine
+        private(set) var line: MapLine
         let coordinate: CLLocationCoordinate2D
-        let title: String?
-        let subtitle: String?
+        @objc dynamic var title: String?
+        @objc dynamic var subtitle: String?
 
         init(line: MapLine, unit: (one: String, many: String)) {
             self.line = line
             coordinate = CLLocationCoordinate2D(latitude: line.to.latitude, longitude: line.to.longitude)
-            title = line.companies.joined(separator: ", ")
-            subtitle = [line.city.isEmpty ? nil : line.city, line.count == 1 ? "1 \(unit.one)" : "\(line.count) \(unit.many)"]
+            super.init()
+            update(line: line, unit: unit)
+        }
+
+        func update(line: MapLine, unit: (one: String, many: String)) {
+            self.line = line
+            let text = line.companies.joined(separator: ", ")
+            if title != text { title = text }
+            let sub = [line.city.isEmpty ? nil : line.city, line.count == 1 ? "1 \(unit.one)" : "\(line.count) \(unit.many)"]
                 .compactMap { $0 }.joined(separator: " · ")
+            if subtitle != sub { subtitle = sub }
         }
     }
 
     final class Coordinator: NSObject, MKMapViewDelegate {
-        var signature = ""
         /// the line each drawn path stands for, by its id (the path's title)
         var lines: [String: MapLine] = [:]
+        var paths: [String: MKGeodesicPolyline] = [:]
+        var offices: [String: OfficeAnnotation] = [:]
+        var drawnCounts: [String: Int] = [:]
+        var me: MKPointAnnotation?
+        var startKey = ""
         var fitted = false
         var unit = (one: "connection", many: "connections")
+        var lastPulse = Date.distantPast
+        /// when the user last moved the map; a move Tattle makes itself is not counted
+        var lastUserMove = Date.distantPast
+        var programmatic = false
         private let orange = NSColor(red: 1.0, green: 0.62, blue: 0.20, alpha: 1)
+
+        func mapView(_ mapView: MKMapView, regionDidChangeAnimated animated: Bool) {
+            if programmatic { programmatic = false } else if fitted { lastUserMove = Date() }
+        }
 
         func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {
             let renderer = MKPolylineRenderer(overlay: overlay)
@@ -97,15 +167,47 @@ struct DetailedMapView: NSViewRepresentable {
         func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
             if let office = annotation as? OfficeAnnotation {
                 let view = MKAnnotationView(annotation: office, reuseIdentifier: nil)
-                let size = 10 + 8 * office.line.level
-                view.image = dot(size: size, color: orange)
+                view.image = officeImage(level: office.line.level)
                 view.canShowCallout = true
+                view.wantsLayer = true
                 return view
             }
             let view = MKAnnotationView(annotation: annotation, reuseIdentifier: nil)
             view.image = dot(size: 14, color: NSColor(red: 0.40, green: 0.80, blue: 1.0, alpha: 1))
             view.canShowCallout = true
             return view
+        }
+
+        func officeImage(level: Double) -> NSImage { dot(size: 10 + 8 * level, color: orange) }
+
+        /// a ring that grows and fades from the dot, like the sparks on the globe arriving
+        func pulse(_ view: NSView) {
+            view.wantsLayer = true
+            guard let layer = view.layer else { return }
+            let ring = CAShapeLayer()
+            let size = max(view.bounds.width, 10)
+            ring.path = CGPath(ellipseIn: CGRect(x: 0, y: 0, width: size, height: size), transform: nil)
+            ring.frame = view.bounds
+            ring.fillColor = nil
+            ring.strokeColor = NSColor.white.withAlphaComponent(0.9).cgColor
+            ring.lineWidth = 2
+            layer.addSublayer(ring)
+            let grow = CABasicAnimation(keyPath: "transform.scale")
+            grow.fromValue = 1
+            grow.toValue = 3
+            let fade = CABasicAnimation(keyPath: "opacity")
+            fade.fromValue = 1
+            fade.toValue = 0
+            let group = CAAnimationGroup()
+            group.animations = [grow, fade]
+            group.duration = 0.8
+            group.timingFunction = CAMediaTimingFunction(name: .easeOut)
+            group.isRemovedOnCompletion = true
+            CATransaction.begin()
+            CATransaction.setCompletionBlock { ring.removeFromSuperlayer() }
+            ring.add(group, forKey: "pulse")
+            ring.opacity = 0
+            CATransaction.commit()
         }
 
         private func dot(size: Double, color: NSColor) -> NSImage {
@@ -117,5 +219,64 @@ struct DetailedMapView: NSViewRepresentable {
                 return true
             }
         }
+    }
+}
+
+/// a map with the Detailed (Apple Maps) / Globe switch, opening on Detailed (owner, 2026-11-30). demo runs open on the
+/// globe unless TATTLE_DEMO_DETAILED=1, so screenshots load nothing from Apple by accident
+struct SwitchableMap<Globe: View>: View {
+    let detailed: () -> DetailedMapView
+    let globe: () -> Globe
+    let start: MapStart
+    let notes: [String]
+    @State private var showDetailed = SwitchableMap.opensDetailed
+    @State private var showNotes = false
+
+    static var opensDetailed: Bool {
+        AppModel.isDemoRun ? ProcessInfo.processInfo.environment["TATTLE_DEMO_DETAILED"] == "1" : true
+    }
+
+    var body: some View {
+        Group {
+            if showDetailed {
+                detailed()
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                    .overlay(alignment: .topTrailing) { info.padding(10) }
+                    // top left: the bottom left holds Apple's Maps logo and Legal link, which must stay visible
+                    .overlay(alignment: .topLeading) {
+                        if start.isDefault {
+                            Text("Default location").font(.caption2).padding(.horizontal, 6).padding(.vertical, 2)
+                                .background(Capsule().fill(.black.opacity(0.55))).foregroundStyle(.white).padding(12)
+                        }
+                    }
+            } else {
+                globe()
+            }
+        }
+        .overlay(alignment: .top) {
+            Picker("", selection: $showDetailed) {
+                Text("Detailed").tag(true)
+                Text("Globe").tag(false)
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .frame(width: 180)
+            .padding(.top, 10)
+        }
+    }
+
+    private var info: some View {
+        Button { showNotes.toggle() } label: { Image(systemName: "info.circle").font(.title3) }
+            .buttonStyle(.borderless)
+            .foregroundStyle(.white.opacity(0.85))
+            .help("About this map")
+            .popover(isPresented: $showNotes, arrowEdge: .bottom) {
+                VStack(alignment: .leading, spacing: 6) {
+                    ForEach(notes + [MapText.appleMaps], id: \.self) { Text($0).fixedSize(horizontal: false, vertical: true) }
+                }
+                .font(.callout)
+                .padding(14)
+                .frame(width: 340, alignment: .leading)
+            }
     }
 }
